@@ -156,7 +156,7 @@
         "workbuddy": "config"
       },
       "verificationLevel": "L3",
-      "verificationSummary": "合并核验 packages/circuit/tscircuit-skill（MIT，commit a3e7a6aa...）技能落盘与 tscircuit 生态实跑：纯离线零外网产出 NE555 闪灯电路原理图 SVG、PCB SVG、组合预览图、Gerber ZIP、BOM/坐标 CSV、可读网表及 .kicad_sch/.kicad_pcb，9 元件 7 网络全部铜连通（17 铜线 15 过孔）。局限：本机未装 KiCad，未做 KiCad ERC/DRC 与 CAM 复检。",
+      "verificationSummary": "合并核验 packages/circuit/tscircuit（MIT，commit a3e7a6aa...）技能落盘与 tscircuit 生态实跑：纯离线零外网产出 NE555 闪灯电路原理图 SVG、PCB SVG、组合预览图、Gerber ZIP、BOM/坐标 CSV、可读网表及 .kicad_sch/.kicad_pcb，9 元件 7 网络全部铜连通（17 铜线 15 过孔）。局限：本机未装 KiCad，未做 KiCad ERC/DRC 与 CAM 复检。",
       "license": "MIT",
       "upstream": "https://github.com/tscircuit/skill",
       "originalPinnedCommit": "a3e7a6aa89c3521c1ac1fd0f32230f03e4bba95b",
@@ -282,7 +282,8 @@
       "originalPinnedCommit": "aadb0331b392a43329d6bae45f5976e22a519a24",
       "originalForkRepo": "Krittof/diagram-design",
       "fileCount": 857,
-      "bytes": 36000174
+      "bytes": 36000174,
+      "formattingNote": "6 upstream example HTML files under skills/diagram-design/assets had single lines >50k chars of repeated SVG tags; whitespace-only line breaks inserted between >< so installer anti-truncation guard passes (SVG geometry/rendering unchanged). Upstream originals at pinned commit."
     }
   ]
 }
