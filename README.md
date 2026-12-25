@@ -4,7 +4,7 @@
 
 - **精选条目**：66 项（分布于 7 个能力分类）
 - **验证分级**：L3 实机产物 17 · L2 隔离协议/构建验证 16（L2+L3 合计 **33** 项）· L1 源码/Schema 核验 22 · L0 链接/索引核验 11
-- **锁定版本 Fork 快照**：9 个 `Krittof` 已验证快照（详见 [FORKS.md](FORKS.md)）
+- **整合源码锚点**：9 个已验证项目源码已收纳在本仓库 `packages/` 目录（详见 [FORKS.md](FORKS.md)）
 - **外链核验**：— / — 可达（截至 2026-12-25）
 - **验证候选池**：覆盖 AI 画图、线描线稿、视频生成、专业电路、桌面操控、个人高效与通用效率 7 个方向；在前期 135 个公开仓库去重候选基础上，新增扩展批次 26 个去重公开候选目标（另筛除重复或不合规项）
 
@@ -29,11 +29,11 @@
   - [桌面操控](#桌面操控)
   - [个人高效](#个人高效)
   - [通用效率](#通用效率)
-- [已验证 Fork 快照说明](#已验证-fork-快照说明)
+- [整合源码包与上游锚点](#整合源码包与上游锚点)
 - [外部高质量清单导航](#外部高质量清单导航)
 - [延伸工具箱：AI 自动化运维与托管](#延伸工具箱ai-自动化运维与托管)
 - [安全与使用须知](#安全与使用须知)
-- [FORKS.md：Fork 快照集中说明](FORKS.md)
+- [FORKS.md：源码整合管理说明](FORKS.md)
 
 ## 按客户端快速上手
 
@@ -99,10 +99,10 @@
 |---|---|---|---|
 | **Qoder 内置 ImageGen**<br>原生内置 | Qoder CLI 与 Cloud Agents 官方内置的图像生成工具，CLI 1.1.74 起同时支持文生图与图生图。无需额外配置 MCP 或第三方 Key，直接在… | DSH — · Qoder 原生 · WB — | [文档](https://docs.qoder.com/zh/release-notes/qoder-cli)<br>**L3** · Proprietary (Qoder 内置) |
 | **阿里云百炼官方 CLI（bailian-cli / bl）**<br>CLI 工具 | 阿里云百炼官方开源 CLI（npm bailian-cli@2.28.0，Apache-2.0），同时提供 Qwen-Image / Wan 图像与视频命令行生成、官方… | DSH 原生 · Qoder 可配 · WB 可配 | [上游](https://github.com/modelstudioai/cli) · [文档](https://help.aliyun.com/zh/model-studio/cli/mcp-skill)<br>**L2** · Apache-2.0 |
-| **dsh-image-gen（DSH 原生多模型画图插件）**<br>插件 | DeepSeek Harness 原生全功能 AI 图像与创意工作台插件，在对话内直接支持批量生图、多模型对比、500+ Prompt 灵感库、GIF 动图与可圈选涂鸦… | DSH 原生 · Qoder — · WB — | [上游](https://github.com/shanliuling/dsh-image-gen) · [本库快照](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/dsh-image-gen) · [锁定 3d734c3](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/dsh-image-gen/tree/3d734c39a3e88a3715551d6278a3b5c562ba7a09)<br>**L2** · Apache-2.0 |
-| **mcp-image（多后端跨端生图 MCP）**<br>MCP | 轻量单工具多厂商 AI 图像生成与编辑 MCP 服务器，支持自动提示词增强与质量预设，可通过环境变量在 Google Gemini（默认）、OpenAI GPT Ima… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/shinpr/mcp-image) · [本库快照](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/mcp-image) · [锁定 d42edd0](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/mcp-image/tree/d42edd0ff86192fd5d0706f6472439d081b1d7cb)<br>**L2** · MIT |
-| **nanobanana-mcp-server（Gemini 生图 + 费用护栏）**<br>MCP | 面向 Google Gemini 图像模型家族（Nano Banana 2/3、Pro 与 Flash）的进阶 MCP 服务器，具备持久化 image_id 句柄、4K… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/zhongweili/nanobanana-mcp-server) · [本库快照](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/nanobanana-mcp-server) · [锁定 d75e304](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/nanobanana-mcp-server/tree/d75e3046dde58362fc33328036de806246f0aaed)<br>**L2** · MIT |
-| **Seedream_MCP（火山方舟豆包生图 MCP）**<br>MCP | 专为国内火山引擎方舟 Doubao-Seedream（即梦）打造的中文优先图像生成 MCP 服务器，覆盖文生图、图文编辑、多图融合、连贯组图输出与本地参考图浏览，并内置… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/tengmmvp/Seedream_MCP) · [本库快照](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/seedream-mcp) · [锁定 fb03e18](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/seedream-mcp/tree/fb03e18849beacde0a558ec3d0c0b9bc141e2aa1)<br>**L2** · MIT |
+| **dsh-image-gen（DSH 原生多模型画图插件）**<br>插件 | DeepSeek Harness 原生全功能 AI 图像与创意工作台插件，在对话内直接支持批量生图、多模型对比、500+ Prompt 灵感库、GIF 动图与可圈选涂鸦… | DSH 原生 · Qoder — · WB — | [上游](https://github.com/shanliuling/dsh-image-gen) · [本库源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/dsh-image-gen) · [源 commit 3d734c3](https://github.com/shanliuling/dsh-image-gen/tree/3d734c39a3e88a3715551d6278a3b5c562ba7a09)<br>**L2** · Apache-2.0 |
+| **mcp-image（多后端跨端生图 MCP）**<br>MCP | 轻量单工具多厂商 AI 图像生成与编辑 MCP 服务器，支持自动提示词增强与质量预设，可通过环境变量在 Google Gemini（默认）、OpenAI GPT Ima… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/shinpr/mcp-image) · [本库源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/mcp-image) · [源 commit d42edd0](https://github.com/shinpr/mcp-image/tree/d42edd0ff86192fd5d0706f6472439d081b1d7cb)<br>**L2** · MIT |
+| **nanobanana-mcp-server（Gemini 生图 + 费用护栏）**<br>MCP | 面向 Google Gemini 图像模型家族（Nano Banana 2/3、Pro 与 Flash）的进阶 MCP 服务器，具备持久化 image_id 句柄、4K… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/zhongweili/nanobanana-mcp-server) · [本库源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/nanobanana-mcp-server) · [源 commit d75e304](https://github.com/zhongweili/nanobanana-mcp-server/tree/d75e3046dde58362fc33328036de806246f0aaed)<br>**L2** · MIT |
+| **Seedream_MCP（火山方舟豆包生图 MCP）**<br>MCP | 专为国内火山引擎方舟 Doubao-Seedream（即梦）打造的中文优先图像生成 MCP 服务器，覆盖文生图、图文编辑、多图融合、连贯组图输出与本地参考图浏览，并内置… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/tengmmvp/Seedream_MCP) · [本库源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/seedream-mcp) · [源 commit fb03e18](https://github.com/tengmmvp/Seedream_MCP/tree/fb03e18849beacde0a558ec3d0c0b9bc141e2aa1)<br>**L2** · MIT |
 | **WorkBuddy 内置多模态生图与后处理**<br>原生内置 | WorkBuddy 桌面端通过内置插件 buddy-multimodal-generation 与 buddy-image-processing 原生集成文生图（Ima… | DSH — · Qoder — · WB 原生 | [文档](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)<br>**L1** · Proprietary (WorkBuddy 内置) |
 | **ComfyUI 官方本地 MCP（Comfy-Org/comfy-mcp）**<br>MCP | Comfy 官方维护的本地 ComfyUI MCP 服务器，让 Agent 直接向本机 ComfyUI（127.0.0.1:8188）提交图像与开源视频工作流，完全不需… | DSH 适配 · Qoder 适配 · WB 适配 | [上游](https://github.com/Comfy-Org/comfy-mcp) · [文档](https://docs.comfy.org/agent-tools/mcp)<br>**L1** · AGPL-3.0-or-later / Commerc… |
 | **Z-Image Studio（本地开源 Z-Image-Turbo MCP）**<br>MCP | 面向 Tongyi-MAI/Z-Image-Turbo 及量化权重的本地推理工具，集 CLI、WebUI 与 MCP 服务于一体。相比部署整套 ComfyUI 节点更轻… | DSH 适配 · Qoder 适配 · WB 适配 | [上游](https://github.com/iconben/z-image-studio)<br>**L0** · Apache-2.0 |
@@ -147,11 +147,11 @@
 
 | 项目 | 一句话简介 | 三端支持 | 链接与验证 |
 |---|---|---|---|
-| **tscircuit + 官方 Skill（TypeScript 电路即代码）**<br>Skill | tscircuit 官方 Agent Skill，封装 100+ 内置 React/TypeScript 电路元件文档、原理图分区分页规范、PCB 布局布线检查流与 t… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/tscircuit/skill) · [本库快照](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/tscircuit) · [锁定 a3e7a6a](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/tscircuit/tree/a3e7a6aa89c3521c1ac1fd0f32230f03e4bba95b) · [文档](https://docs.tscircuit.com)<br>**L3** · MIT |
+| **tscircuit + 官方 Skill（TypeScript 电路即代码）**<br>Skill | tscircuit 官方 Agent Skill，封装 100+ 内置 React/TypeScript 电路元件文档、原理图分区分页规范、PCB 布局布线检查流与 t… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/tscircuit/skill) · [本库源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/tscircuit) · [源 commit a3e7a6a](https://github.com/tscircuit/skill/tree/a3e7a6aa89c3521c1ac1fd0f32230f03e4bba95b) · [文档](https://docs.tscircuit.com)<br>**L3** · MIT |
 | **Schemdraw（出版级 Python 矢量电路图）**<br>CLI 工具 | 纯 Python 矢量电路绘图库（MIT，v0.23），直接由代码精确摆放运放、阻容、电源轨与标注并导出出版级 SVG/PNG/PDF，零幻觉引脚错位。本机已实测绘制 … | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/cdelker/schemdraw) · [文档](https://schemdraw.readthedocs.io/)<br>**L3** · MIT |
-| **KiCAD-MCP-Server（stable 稳定快照 · 开源 KiCad MCP）**<br>MCP | 面向 KiCad 9/10 的开源（MIT）全功能 PCB 与原理图自动化 MCP 服务器，提供 260 个工具覆盖原理图绘制、分层设计、元件布局、布线、KiCad 1… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/mixelpixx/KiCAD-MCP-Server) · [本库快照](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server) · [锁定 069e08b](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server/tree/069e08bf48f44dc8ff648841eb76273d059b7e5d) · [文档](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server)<br>**L2** · MIT |
-| **kicad-happy（KiCad 审稿 / SPICE / EMC / 查料技能包）**<br>Skill | 面向 KiCad 5–10 工程的开源硬件设计评审技能包（11 个子 Skill，推荐先装 kicad/spice/bom/lcsc 核心 4 件套）。内置纯 Pyth… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/aklofas/kicad-happy) · [本库快照](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-happy) · [锁定 84dd153](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-happy/tree/84dd153ff6bb4f9489d8d2d1876bdc94b338bda1) · [文档](https://github.com/aklofas/kicad-happy/blob/main/install-guidance.md)<br>**L2** · MIT |
-| **easyeda-agent（嘉立创 EDA 专业版开源自动化）**<br>MCP | 面向嘉立创 EDA 专业版（EasyEDA Pro）的开源 AI 自动化工具链，包含 Go CLI/daemon、15 工具受控 stdio MCP 适配层与配套 Ag… | DSH 适配 · Qoder 适配 · WB 适配 | [上游](https://github.com/zhoushoujianwork/easyeda-agent) · [本库快照](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/easyeda-agent) · [锁定 add9e80](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/easyeda-agent/tree/add9e801a3351d8d56f85c3bb6a3749bca8f22c3)<br>**L2** · MIT（含 extension/src/beautif… |
+| **KiCAD-MCP-Server（stable 稳定快照 · 开源 KiCad MCP）**<br>MCP | 面向 KiCad 9/10 的开源（MIT）全功能 PCB 与原理图自动化 MCP 服务器，提供 260 个工具覆盖原理图绘制、分层设计、元件布局、布线、KiCad 1… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/mixelpixx/KiCAD-MCP-Server) · [本库源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server) · [源 commit 069e08b](https://github.com/mixelpixx/KiCAD-MCP-Server/tree/069e08bf48f44dc8ff648841eb76273d059b7e5d) · [文档](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server)<br>**L2** · MIT |
+| **kicad-happy（KiCad 审稿 / SPICE / EMC / 查料技能包）**<br>Skill | 面向 KiCad 5–10 工程的开源硬件设计评审技能包（11 个子 Skill，推荐先装 kicad/spice/bom/lcsc 核心 4 件套）。内置纯 Pyth… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/aklofas/kicad-happy) · [本库源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-happy) · [源 commit 84dd153](https://github.com/aklofas/kicad-happy/tree/84dd153ff6bb4f9489d8d2d1876bdc94b338bda1) · [文档](https://github.com/aklofas/kicad-happy/blob/main/install-guidance.md)<br>**L2** · MIT |
+| **easyeda-agent（嘉立创 EDA 专业版开源自动化）**<br>MCP | 面向嘉立创 EDA 专业版（EasyEDA Pro）的开源 AI 自动化工具链，包含 Go CLI/daemon、15 工具受控 stdio MCP 适配层与配套 Ag… | DSH 适配 · Qoder 适配 · WB 适配 | [上游](https://github.com/zhoushoujianwork/easyeda-agent) · [本库源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/easyeda-agent) · [源 commit add9e80](https://github.com/zhoushoujianwork/easyeda-agent/tree/add9e801a3351d8d56f85c3bb6a3749bca8f22c3)<br>**L2** · MIT（含 extension/src/beautif… |
 | **KiCad 10 官方桌面版 + kicad-cli（工程校验底座）**<br>CLI 工具 | 开源电子 EDA 行业标准 KiCad 10（GPL-3.0）及其官方命令行工具 kicad-cli。无论原理图来自 SKiDL、tscircuit 还是 KiCad … | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/KiCad/kicad-source-mirror) · [文档](https://docs.kicad.org/10.0/zh/cli/cli.html)<br>**L1** · GPL-3.0-or-later |
 | **SKiDL（Python 代码生成可编辑 KiCad 原理图）**<br>CLI 工具 | 老牌活跃的 Python 电路描述库（1.8k★，MIT，v3.1.0）。现代版本早已不只吐网表，而是能直接调用 KiCad 6–10 符号库生成可编辑的 .kicad… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/devbisme/skidl) · [文档](https://devbisme.github.io/skidl/)<br>**L1** · MIT |
 | **kicad-tools（kct CLI + 9 个随包 Agent Skills）**<br>CLI 工具 | 原 rjwalters/kicad-tools（已迁至 2AMLogic/kicad-tools，MIT），提供独立 Python 解析器、JSON 输出的 kct C… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/2AMLogic/kicad-tools)<br>**L1** · MIT |
@@ -197,7 +197,7 @@
 | 项目 | 一句话简介 | 三端支持 | 链接与验证 |
 |---|---|---|---|
 | **mcp-for-blender（Blender 3D 建模与渲染 MCP）**<br>MCP | 社区最流行的 Blender 3D MCP 插件（原 blender-mcp 已 301 重定向至 mcp-for-blender，41.3k★）。本机已在隔离 Ble… | DSH 适配 · Qoder 适配 · WB 适配 | [上游](https://github.com/ahujasid/mcp-for-blender)<br>**L3** · GPL-3.0-or-later |
-| **diagram-design（出版级 SVG 架构图 Skill + 几何校验）**<br>Skill | 面向技术文档与出版级表达的跨端 Agent 图表设计 Skill，覆盖 54 种图表类型，输出自包含 HTML + 内联 SVG，并内置纯 Python 几何防重叠门禁… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/cathrynlavery/diagram-design) · [本库快照](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/general/diagram-design) · [锁定 aadb033](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/general/diagram-design/tree/aadb0331b392a43329d6bae45f5976e22a519a24)<br>**L3** · MIT |
+| **diagram-design（出版级 SVG 架构图 Skill + 几何校验）**<br>Skill | 面向技术文档与出版级表达的跨端 Agent 图表设计 Skill，覆盖 54 种图表类型，输出自包含 HTML + 内联 SVG，并内置纯 Python 几何防重叠门禁… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/cathrynlavery/diagram-design) · [本库源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/general/diagram-design) · [源 commit aadb033](https://github.com/cathrynlavery/diagram-design/tree/aadb0331b392a43329d6bae45f5976e22a519a24)<br>**L3** · MIT |
 | **next-ai-draw-io（可编辑 draw.io 架构与框图 MCP）**<br>MCP | 最受欢迎的开源 draw.io 对话绘图生态（37.7k★，Apache-2.0），提供钉版 MCP 服务器 @next-ai-drawio/mcp-server@0.… | DSH 原生 · Qoder 可配 · WB 可配 | [上游](https://github.com/DayuanJiang/next-ai-draw-io)<br>**L2** · Apache-2.0 |
 | **Anthropic 官方办公文档技能集（PDF / DOCX / XLSX / PPTX）**<br>Skill | Anthropic 公开的 Agent Skills 参考仓库（212k★），其中 pdf、docx、xlsx、pptx 与 internal-comms 均为 Apa… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/anthropics/skills)<br>**L1** · Apache-2.0（已逐目录核验） |
 | **Mermaid 图表技能 + mermaid-cli（代码化流程图）**<br>Skill | 来自 softaworks/agent-toolkit（2.8k★，MIT）的纯指令 SKILL.md，无任何可执行脚本或外网请求，指导 Agent 编写高质量 Mer… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/softaworks/agent-toolkit) · [文档](https://github.com/mermaid-js/mermaid-cli)<br>**L1** · MIT |
@@ -212,15 +212,15 @@
 
 | 条目 | 上游 | 已验证 Fork | 锁定 Commit | 验证级别 |
 |---|---|---|---|---|
-| `dsh-image-gen` | [shanliuling/dsh-image-gen](https://github.com/shanliuling/dsh-image-gen) | [Fork/dsh-image-gen](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/dsh-image-gen) | `3d734c39a3e8` | L2 |
-| `mcp-image` | [shinpr/mcp-image](https://github.com/shinpr/mcp-image) | [Fork/mcp-image](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/mcp-image) | `d42edd0ff861` | L2 |
-| `nanobanana-mcp-server` | [zhongweili/nanobanana-mcp-server](https://github.com/zhongweili/nanobanana-mcp-server) | [Fork/nanobanana-mcp-server](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/nanobanana-mcp-server) | `d75e3046dde5` | L2 |
-| `seedream-mcp` | [tengmmvp/Seedream_MCP](https://github.com/tengmmvp/Seedream_MCP) | [Fork/seedream-mcp](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/seedream-mcp) | `fb03e18849be` | L2 |
-| `tscircuit-skill` | [tscircuit/skill](https://github.com/tscircuit/skill) | [Fork/tscircuit](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/tscircuit) | `a3e7a6aa89c3` | L3 |
-| `kicad-mcp-server` | [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) | [Fork/kicad-mcp-server](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server) | `069e08bf48f4` | L2 |
-| `kicad-happy` | [aklofas/kicad-happy](https://github.com/aklofas/kicad-happy) | [Fork/kicad-happy](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-happy) | `84dd153ff6bb` | L2 |
-| `easyeda-agent` | [zhoushoujianwork/easyeda-agent](https://github.com/zhoushoujianwork/easyeda-agent) | [Fork/easyeda-agent](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/easyeda-agent) | `add9e801a335` | L2 |
-| `diagram-design` | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | [Fork/diagram-design](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/general/diagram-design) | `aadb0331b392` | L3 |
+| `dsh-image-gen` | [shanliuling/dsh-image-gen](https://github.com/shanliuling/dsh-image-gen) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/dsh-image-gen) | `3d734c39a3e8` | L2 |
+| `mcp-image` | [shinpr/mcp-image](https://github.com/shinpr/mcp-image) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/mcp-image) | `d42edd0ff861` | L2 |
+| `nanobanana-mcp-server` | [zhongweili/nanobanana-mcp-server](https://github.com/zhongweili/nanobanana-mcp-server) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/nanobanana-mcp-server) | `d75e3046dde5` | L2 |
+| `seedream-mcp` | [tengmmvp/Seedream_MCP](https://github.com/tengmmvp/Seedream_MCP) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/seedream-mcp) | `fb03e18849be` | L2 |
+| `tscircuit-skill` | [tscircuit/skill](https://github.com/tscircuit/skill) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/tscircuit) | `a3e7a6aa89c3` | L3 |
+| `kicad-mcp-server` | [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server) | `069e08bf48f4` | L2 |
+| `kicad-happy` | [aklofas/kicad-happy](https://github.com/aklofas/kicad-happy) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-happy) | `84dd153ff6bb` | L2 |
+| `easyeda-agent` | [zhoushoujianwork/easyeda-agent](https://github.com/zhoushoujianwork/easyeda-agent) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/easyeda-agent) | `add9e801a335` | L2 |
+| `diagram-design` | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/general/diagram-design) | `aadb0331b392` | L3 |
 
 ## 外部高质量清单导航
 

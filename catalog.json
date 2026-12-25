@@ -3342,7 +3342,7 @@
         "dsh": {
           "level": "config",
           "notes": "使用 npx skills 简写加完整 40 位 SHA 写入 .agents/skills/tscircuit，DSH 与 Qoder 同时可发现；搭配本机 tscircuit CLI 产出原理图、PCB 与 Gerber。",
-          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref fa922a41ee929b3d7f00f496919716a415fa1882 --path packages/circuit/tscircuit --client dsh --dry-run",
+          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref 8cee9cbc8fc1d93d0bb136d880116c99cd165bcf --path packages/circuit/tscircuit --client dsh --dry-run",
           "targetPath": "<项目>/.agents/skills/tscircuit",
           "steps": [
             "在项目根目录运行上方固定 SHA 命令",
@@ -3354,7 +3354,7 @@
         "qoder": {
           "level": "config",
           "notes": "已真机实测 npx skills 简写安装到 .agents/skills/tscircuit 并被 Qoder 自动识别。注意勿用 qodercn skills install <gitURL> 裸装根 SKILL.md；同时注意其 frontmatter 含 Bash 预授权，审阅后再启用。",
-          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref fa922a41ee929b3d7f00f496919716a415fa1882 --path packages/circuit/tscircuit --client qoder --dry-run",
+          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref 8cee9cbc8fc1d93d0bb136d880116c99cd165bcf --path packages/circuit/tscircuit --client qoder --dry-run",
           "targetPath": "<项目>/.agents/skills/tscircuit",
           "steps": [
             "使用上方简写 owner/repo@<40位SHA> 安装（完整 URL+@SHA 会报误导性认证错）",
@@ -3432,7 +3432,7 @@
       ],
       "skillSource": {
         "repo": "Krittof/awesome-creator-kit",
-        "ref": "fa922a41ee929b3d7f00f496919716a415fa1882",
+        "ref": "8cee9cbc8fc1d93d0bb136d880116c99cd165bcf",
         "path": "packages/circuit/tscircuit"
       },
       "demoImages": [
@@ -3813,7 +3813,7 @@
         "dsh": {
           "level": "config",
           "notes": "零 pip 依赖纯 Python 审查技能包；推荐先装核心 4 技能（kicad/spice/bom/lcsc），写 .agents/skills 同时覆盖 DSH 与 Qoder。",
-          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref fa922a41ee929b3d7f00f496919716a415fa1882 --path packages/circuit/kicad-happy/skills/kicad --path packages/circuit/kicad-happy/skills/spice --path packages/circuit/kicad-happy/skills/bom --path packages/circuit/kicad-happy/skills/lcsc --client dsh --dry-run",
+          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref 8cee9cbc8fc1d93d0bb136d880116c99cd165bcf --path packages/circuit/kicad-happy/skills/kicad --path packages/circuit/kicad-happy/skills/spice --path packages/circuit/kicad-happy/skills/bom --path packages/circuit/kicad-happy/skills/lcsc --client dsh --dry-run",
           "targetPath": "<项目>/.agents/skills/{kicad,spice,bom,lcsc}",
           "steps": [
             "运行上方固定 SHA 命令安装核心 4 技能（全量 11 个可改用 --skill '*' 或手动复制 skills/ 子目录）",
@@ -3824,7 +3824,7 @@
         "qoder": {
           "level": "config",
           "notes": "全部 11 个 SKILL.md 均已核验不含 allowed-tools，name 严格等于目录名；可直接用 npx skills 简写安装。",
-          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref fa922a41ee929b3d7f00f496919716a415fa1882 --path packages/circuit/kicad-happy/skills/kicad --path packages/circuit/kicad-happy/skills/spice --path packages/circuit/kicad-happy/skills/bom --path packages/circuit/kicad-happy/skills/lcsc --client qoder --dry-run",
+          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref 8cee9cbc8fc1d93d0bb136d880116c99cd165bcf --path packages/circuit/kicad-happy/skills/kicad --path packages/circuit/kicad-happy/skills/spice --path packages/circuit/kicad-happy/skills/bom --path packages/circuit/kicad-happy/skills/lcsc --client qoder --dry-run",
           "targetPath": "<项目>/.agents/skills/{kicad,spice,bom,lcsc}",
           "steps": [
             "运行上方固定 SHA 命令安装核心 4 技能",
@@ -3917,7 +3917,7 @@
       ],
       "skillSource": {
         "repo": "Krittof/awesome-creator-kit",
-        "ref": "fa922a41ee929b3d7f00f496919716a415fa1882",
+        "ref": "8cee9cbc8fc1d93d0bb136d880116c99cd165bcf",
         "path": "packages/circuit/kicad-happy/skills/kicad",
         "extraPaths": [
           "packages/circuit/kicad-happy/skills/spice",
@@ -4117,7 +4117,7 @@
       ],
       "skillSource": {
         "repo": "Krittof/awesome-creator-kit",
-        "ref": "fa922a41ee929b3d7f00f496919716a415fa1882",
+        "ref": "8cee9cbc8fc1d93d0bb136d880116c99cd165bcf",
         "path": "packages/circuit/easyeda-agent/.agents/skills/easyeda-agent"
       }
     },
@@ -4981,7 +4981,7 @@
         "dsh": {
           "level": "config",
           "notes": "纯本地 HTML/SVG 架构图规范与几何校验脚本，写入 .agents/skills/diagram-design 同时供 DSH 与 Qoder 使用。",
-          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref fa922a41ee929b3d7f00f496919716a415fa1882 --path packages/general/diagram-design/skills/diagram-design --client dsh --dry-run",
+          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref 8cee9cbc8fc1d93d0bb136d880116c99cd165bcf --path packages/general/diagram-design/skills/diagram-design --client dsh --dry-run",
           "targetPath": "<项目>/.agents/skills/diagram-design",
           "steps": [
             "运行上方固定 SHA 命令安装到项目 .agents/skills",
@@ -4992,7 +4992,7 @@
         "qoder": {
           "level": "config",
           "notes": "官方 README 已列 Qoder 支持；使用固定 40 位 SHA 简写装到 .agents/skills，生成图表后可自动跑几何校验脚本。",
-          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref fa922a41ee929b3d7f00f496919716a415fa1882 --path packages/general/diagram-design/skills/diagram-design --client qoder --dry-run",
+          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref 8cee9cbc8fc1d93d0bb136d880116c99cd165bcf --path packages/general/diagram-design/skills/diagram-design --client qoder --dry-run",
           "targetPath": "<项目>/.agents/skills/diagram-design",
           "steps": [
             "运行上方固定 SHA 命令安装",
@@ -5071,7 +5071,7 @@
       ],
       "skillSource": {
         "repo": "Krittof/awesome-creator-kit",
-        "ref": "fa922a41ee929b3d7f00f496919716a415fa1882",
+        "ref": "8cee9cbc8fc1d93d0bb136d880116c99cd165bcf",
         "path": "packages/general/diagram-design/skills/diagram-design"
       },
       "demoImages": [

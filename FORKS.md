@@ -1,22 +1,33 @@
-# Krittof Fork 快照集中说明
+# 源码快照集中管理说明（FORKS.md）
 
-**你只需要收藏和翻阅主清单仓库（README.md）即可。** 本页列出的 `Krittof` Fork 仓库只是把第三方上游代码固定在已验证 commit 的只读快照存档，方便需要固定版本拉取代码的人直达对应版本，不需要你逐个仓库去维护或同步。
+**你只需要维护当前这一个仓库。** 原先分散的 9 个已验证源码项目，已经全部按能力分类收纳进本仓库的 `packages/<分类ID>/<项目目录>/` 子目录中（纯源码快照，保留各项目原始 LICENSE），不再需要逐个仓库去管。
 
-## 快照列表
+- **怎么翻阅**：直接按下面分类表点进目录浏览源码；机器可读标签清单见 [SOURCES.json](SOURCES.json) 与 [packages/README.md](packages/README.md)。
+- **怎么溯源**：每个子目录都是当初已验证锁定 commit 的代码快照；要查看上游提交历史、Issues 或更新情况，点下表的上游链接即可。
+- **如何更新某个子项目**：修改源快照并同步 `catalog/catalog.json` 后运行 `python tools/build_list_repo.py --push` 一键生成提交（普通 fast-forward，不 force-push）。
 
-| 条目 | 上游仓库 | Fork 快照 | 锁定 Commit（点击浏览该版本） | 验证 | 许可证 | 核验摘要 |
-|---|---|---|---|---|---|---|
-| `dsh-image-gen` | [shanliuling/dsh-image-gen](https://github.com/shanliuling/dsh-image-gen) | [Krittof/awesome-creator-kit/tree/main/packages/image/dsh-image-gen](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/dsh-image-gen) | [`3d734c39a3e8`](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/dsh-image-gen/tree/3d734c39a3e88a3715551d6278a3b5c562ba7a09) | L2 | Apache-2.0 | 已验证 packages/image/dsh-image-gen 提交 SHA、Apache-2.0 许可与 388 文件静态安全扫描（0 IoC）；隔离构建与 124 个测试文件（1772 passed, 4 skipped）全通过；在隔离 --profile web 沙箱中通过 dsh 0.2.2-rc.5 完成插件安装与 --dump-config 配置注入验证。未调用付费云端生图或 ComfyUI 实际出图。 |
-| `mcp-image` | [shinpr/mcp-image](https://github.com/shinpr/mcp-image) | [Krittof/awesome-creator-kit/tree/main/packages/image/mcp-image](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/mcp-image) | [`d42edd0ff861`](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/mcp-image/tree/d42edd0ff86192fd5d0706f6472439d081b1d7cb) | L2 | MIT | 已核验 packages/image/mcp-image 提交 SHA 与 MIT 许可，静态安全扫描无高危项；隔离 pnpm 冻结构建与锁定包 npx -y mcp-image@0.21.0 均通过 MCP 2025-11-25 stdio 握手并暴露 1 个工具（generate_image）；vitest 离线单测 401/408 通过（6 项 Windows 路径断言差异）。未调用付费云端生图接口。 |
-| `nanobanana-mcp-server` | [zhongweili/nanobanana-mcp-server](https://github.com/zhongweili/nanobanana-mcp-server) | [Krittof/awesome-creator-kit/tree/main/packages/image/nanobanana-mcp-server](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/nanobanana-mcp-server) | [`d75e3046dde5`](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/nanobanana-mcp-server/tree/d75e3046dde58362fc33328036de806246f0aaed) | L2 | MIT | 已核验 packages/image/nanobanana-mcp-server 提交 SHA 与 MIT 许可，静态安全扫描无恶意 IoC；隔离 venv 与锁定 uvx ==0.7.1 均通过 MCP 2025-11-25 stdio 握手并暴露 7 个工具，源码确认 list_models(refresh=false) 纯本地不联网且与 list_images 均离线调用成功；pytest 离线测试 1541/1688 通过（98 项为 Windows POSIX API 差异）。 |
-| `seedream-mcp` | [tengmmvp/Seedream_MCP](https://github.com/tengmmvp/Seedream_MCP) | [Krittof/awesome-creator-kit/tree/main/packages/image/seedream-mcp](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/seedream-mcp) | [`fb03e18849be`](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/seedream-mcp/tree/fb03e18849beacde0a558ec3d0c0b9bc141e2aa1) | L2 | MIT | 已核验 packages/image/seedream-mcp 提交 SHA 与 MIT 许可，静态安全扫描无恶意 IoC；Fork 隔离 venv（5.0.0-alpha.2）与 PyPI 锁定稳定版 uvx ==4.2.0 均通过 MCP 2025-11-25 stdio 握手并暴露 6 个中文工具，离线调用 get_model_info 成功返回能力快照；pytest 离线测试 4068/4184 通过（64 项为 Windows Web 流式文件与换行契约差异）。 |
-| `tscircuit-skill` | [tscircuit/skill](https://github.com/tscircuit/skill) | [Krittof/awesome-creator-kit/tree/main/packages/circuit/tscircuit](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/tscircuit) | [`a3e7a6aa89c3`](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/tscircuit/tree/a3e7a6aa89c3521c1ac1fd0f32230f03e4bba95b) | L3 | MIT | 合并核验 packages/circuit/tscircuit（MIT，commit a3e7a6aa...）技能落盘与 tscircuit 生态实跑：纯离线零外网产出 NE555 闪灯电路原理图 SVG、PCB SVG、组合预览图、Gerber ZIP、BOM/坐标 CSV、可读网表及 .kicad_sch/.kicad_pcb，9 元件 7 网络全部铜连通（17 铜线 15 过孔）。局限：本机未装 KiCad，未做 KiCad ERC/DRC 与 CAM 复检。 |
-| `kicad-mcp-server` | [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) | [Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server) | [`069e08bf48f4`](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server/tree/069e08bf48f44dc8ff648841eb76273d059b7e5d) | L2 | MIT | 已核验 packages/circuit/kicad-mcp-server stable 分支（v2.10.0，069e08bf）SHA 与 MIT 许可；隔离 npm ci --ignore-scripts、tsc 构建与 210/210 TS 单测全部通过；在无 KiCad 环境下完成 MCP 2025-11-25 握手（readonly 90 工具、默认 260 工具、toolboxes=core 37 工具）且 list_tool_categories / list_toolboxes 均成功返回。由于本机未安装 KiCad 桌面端，pcbnew / IPC / ERC / DRC / Gerber 实板操作未执行。 |
-| `kicad-happy` | [aklofas/kicad-happy](https://github.com/aklofas/kicad-happy) | [Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-happy](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-happy) | [`84dd153ff6bb`](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-happy/tree/84dd153ff6bb4f9489d8d2d1876bdc94b338bda1) | L2 | MIT | 11 个 SKILL.md 规范与静态安全扫描全通过；使用 python -B -I 离线运行 analyze_schematic.py 与 analyze_pcb.py 解析真实 NE555 KiCad 文件均退出码 0，输出 9 条结构化审阅发现并产出结构化电路与 PCB 分析报告；核心 4 件套三端平铺安装通过。 |
-| `easyeda-agent` | [zhoushoujianwork/easyeda-agent](https://github.com/zhoushoujianwork/easyeda-agent) | [Krittof/awesome-creator-kit/tree/main/packages/circuit/easyeda-agent](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/easyeda-agent) | [`add9e801a335`](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/easyeda-agent/tree/add9e801a3351d8d56f85c3bb6a3749bca8f22c3) | L2 | MIT（含 extension/src/beautify/ 第三方 Apache-2.0 声明） | 核实未发布 npm（private: true）；mcp/ 在隔离环境通过 npm ci --ignore-scripts 与 12/12 单元测试；在隔离无密钥环境中完成双场景实测（缺失 EASYEDA_BIN 立即 ENOENT 退出；离线 mock CLI 下 MCP 2025-11-25 握手成功，准确暴露 15 个受控工具并过滤掉 debug.exec_js）。未在嘉立创 EDA 桌面端实测 GUI 画图。 |
-| `diagram-design` | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | [Krittof/awesome-creator-kit/tree/main/packages/general/diagram-design](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/general/diagram-design) | [`aadb0331b392`](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/general/diagram-design/tree/aadb0331b392a43329d6bae45f5976e22a519a24) | L3 | MIT | Skill 规范 + 几何校验脚本 + 本地 SVG 渲染，非扩散模型生图。已核验 packages/general/diagram-design 提交 SHA 与 MIT 许可；按 SKILL.md 规则构建离线中文架构图 离线 SVG 架构图与渲染 PNG 样本，通过 python -B -I verify_geometry.py（0 findings）与 self_check.py --offline（OK），并用本机 Chrome 渲染 离线 SVG 架构图与渲染 PNG 样本 完成人工视觉复核。 |
+## 分类索引与来源对照
 
-## 关于更新
+### AI 画图（`image`）
 
-- 快照默认不自动跟随上游分支变动，避免上游代码更新后行为与已验证结论不一致。
-- 若某快照对应的工具发布了重要安全修复或新版本，请以主清单对应条目的说明为准。
+| 目录（点入浏览） | 项目名 | 形态 | 许可证 | 原始锁定 Commit（上游对应版本） | 验证等级 |
+|---|---|---|---|---|---|
+| [`packages/image/dsh-image-gen`](packages/image/dsh-image-gen/) | dsh-image-gen（DSH 原生多模型画图插件） | 插件 | Apache-2.0 | [`3d734c39a3e8`](https://github.com/shanliuling/dsh-image-gen/tree/3d734c39a3e88a3715551d6278a3b5c562ba7a09) | L2 |
+| [`packages/image/mcp-image`](packages/image/mcp-image/) | mcp-image（多后端跨端生图 MCP） | MCP | MIT | [`d42edd0ff861`](https://github.com/shinpr/mcp-image/tree/d42edd0ff86192fd5d0706f6472439d081b1d7cb) | L2 |
+| [`packages/image/nanobanana-mcp-server`](packages/image/nanobanana-mcp-server/) | nanobanana-mcp-server（Gemini 生图 + 费用护栏） | MCP | MIT | [`d75e3046dde5`](https://github.com/zhongweili/nanobanana-mcp-server/tree/d75e3046dde58362fc33328036de806246f0aaed) | L2 |
+| [`packages/image/seedream-mcp`](packages/image/seedream-mcp/) | Seedream_MCP（火山方舟豆包生图 MCP） | MCP | MIT | [`fb03e18849be`](https://github.com/tengmmvp/Seedream_MCP/tree/fb03e18849beacde0a558ec3d0c0b9bc141e2aa1) | L2 |
+
+### 专业电路（`circuit`）
+
+| 目录（点入浏览） | 项目名 | 形态 | 许可证 | 原始锁定 Commit（上游对应版本） | 验证等级 |
+|---|---|---|---|---|---|
+| [`packages/circuit/tscircuit`](packages/circuit/tscircuit/) | tscircuit + 官方 Skill（TypeScript 电路即代码） | Skill | MIT | [`a3e7a6aa89c3`](https://github.com/tscircuit/skill/tree/a3e7a6aa89c3521c1ac1fd0f32230f03e4bba95b) | L3 |
+| [`packages/circuit/kicad-mcp-server`](packages/circuit/kicad-mcp-server/) | KiCAD-MCP-Server（stable 稳定快照 · 开源 KiCad MCP） | MCP | MIT | [`069e08bf48f4`](https://github.com/mixelpixx/KiCAD-MCP-Server/tree/069e08bf48f44dc8ff648841eb76273d059b7e5d) | L2 |
+| [`packages/circuit/kicad-happy`](packages/circuit/kicad-happy/) | kicad-happy（KiCad 审稿 / SPICE / EMC / 查料技能包） | Skill | MIT | [`84dd153ff6bb`](https://github.com/aklofas/kicad-happy/tree/84dd153ff6bb4f9489d8d2d1876bdc94b338bda1) | L2 |
+| [`packages/circuit/easyeda-agent`](packages/circuit/easyeda-agent/) | easyeda-agent（嘉立创 EDA 专业版开源自动化） | MCP | MIT（含 extension/src/bea… | [`add9e801a335`](https://github.com/zhoushoujianwork/easyeda-agent/tree/add9e801a3351d8d56f85c3bb6a3749bca8f22c3) | L2 |
+
+### 通用效率（`general`）
+
+| 目录（点入浏览） | 项目名 | 形态 | 许可证 | 原始锁定 Commit（上游对应版本） | 验证等级 |
+|---|---|---|---|---|---|
+| [`packages/general/diagram-design`](packages/general/diagram-design/) | diagram-design（出版级 SVG 架构图 Skill + 几何校验） | Skill | MIT | [`aadb0331b392`](https://github.com/cathrynlavery/diagram-design/tree/aadb0331b392a43329d6bae45f5976e22a519a24) | L3 |
