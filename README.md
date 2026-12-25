@@ -15,6 +15,7 @@
 - **只给链接与证据，不托管来路不明的安装包**：优先官方仓库、官方文档与已锁定 commit 的 Fork。
 - **三端机制分开写**：DSH 的插件/Cordis patch、Qoder 的 Skill/MCP/Deeplink、WorkBuddy 桌面的 `mcp.json` / 技能目录并不通用，本清单逐项标明兼容方式与已知坑。
 - **验证等级不吹牛**：`L0` 链接/索引核实 → `L1` 源码或 Schema 审查 → `L2` 沙箱构建/离线测试/MCP 握手 → `L3` 真实本机产物生成。未真实调用付费 API 的项目绝不标 L3 生成成功。
+- **下载与媒体不占网站带宽**：工具/插件/Skill 下载直连上游官方仓库或包源，安全安装器通过 GitHub Releases 附件直接下载，清单配图与演示视频通过 jsDelivr CDN 加载；静态分享页本身只输出轻量 HTML/CSS/JSON。
 
 ## 目录
 

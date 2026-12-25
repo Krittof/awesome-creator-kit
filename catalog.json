@@ -99,7 +99,9 @@
       "https://github.com/Krittof/awesome-creator-kit/blob/main/guides/AI%E8%87%AA%E5%8A%A8%E5%8C%96%E6%89%98%E7%AE%A1%E8%B0%83%E7%A0%94%E4%B8%8E%E9%80%89%E5%9E%8B.md",
       "https://github.com/Krittof/awesome-creator-kit/blob/main/guides/%E9%85%8D%E7%BD%AE%E6%96%B9%E6%A1%88%E4%B8%8E%E4%B8%89%E7%AB%AF%E5%85%BC%E5%AE%B9%E6%8C%87%E5%8D%97.md"
     ],
-    "listRepoUrl": "https://github.com/Krittof/awesome-creator-kit"
+    "listRepoUrl": "https://github.com/Krittof/awesome-creator-kit",
+    "installerDownloadUrl": "https://github.com/Krittof/awesome-creator-kit/releases/download/tools-v1/makerkit_install.py",
+    "mediaBaseUrl": "https://cdn.jsdelivr.net/gh/Krittof/awesome-creator-kit@6570298d2267d6eb3b8cbf147838b100be58a4d2"
   },
   "presets": [
     {
