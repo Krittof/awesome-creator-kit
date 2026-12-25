@@ -1,0 +1,100 @@
+# Model registry shipped with nanobanana-mcp-server (design 7.2).
+#
+# Each tier is a candidate chain: generation uses the first candidate not marked
+# unavailable, and falls back to the next one when Gemini answers "model not
+# found" (design 7.3). Override order, highest first:
+#   1. NANOBANANA_NB2_MODEL / NANOBANANA_NB3_MODEL / NANOBANANA_PRO_MODEL /
+#      NANOBANANA_FLASH_MODEL (the tier then has exactly that one ID, and no fallback)
+#   2. the file named by NANOBANANA_MODELS_FILE (same layout, merged per tier,
+#      may add tiers)
+#   3. this file
+#
+# `family` picks the request shape: "nb2" (resolution, thinking level, grounding),
+# "nb3" (as nb2, plus 8K; thinking "low" is sent as MINIMAL; Vertex AI always on
+# the global endpoint; no sampling parameters), "pro" (resolution, grounding) or "flash"
+# (prompt only, 1024px).
+#
+# `supports` (a key left out is false):
+#   thinking        thinking_level
+#   grounding       enable_grounding (Google Web Search)
+#   extreme_aspect  aspect_ratio 4:1, 1:4, 8:1, 1:8
+#   background      background = transparent | opaque
+#   custom_size     custom_size = "WIDTHxHEIGHT"
+#   image_search    enable_image_search (Google Image Search)
+#   mask            edit_image mask (black and white PNG)
+# `max_reference_images` (1-14, default 3) is how many input images one request may carry;
+# edit_image counts the image being edited and its mask.
+#
+# IDs and prices checked 2026-12-01 against Google's model and pricing pages
+# (ai.google.dev now redirects to aistudio.google.com/docs):
+#   https://aistudio.google.com/docs/models/gemini-3.1-flash-image
+#   https://aistudio.google.com/docs/models/gemini-3-pro-image
+#   https://aistudio.google.com/docs/models/gemini-2.5-flash-image
+#   https://aistudio.google.com/docs/pricing
+# Nano Banana 3 checked 2026-12-08 (model page lists its own prices; no free tier):
+#   https://aistudio.google.com/docs/models/gemini-nano-banana-3
+#   https://docs.cloud.google.com/gemini/platform/models/guides/gemini-nano-banana-3
+# background, custom_size, image_search and the 14 reference images checked 2026-12-12:
+#   https://docs.cloud.google.com/gemini/platform/models/capabilities/image-generation
+#   https://docs.cloud.google.com/gemini/platform/models/capabilities/transparent-images
+#   https://docs.cloud.google.com/gemini/platform/models/capabilities/mask-edit-images
+#   https://docs.cloud.google.com/gemini/platform/models/capabilities/upscale-images
+#   https://docs.cloud.google.com/gemini/platform/models/capabilities/svg-layering
+#   https://aistudio.google.com/docs/image-generation?generate-content=true
+# Prices are USD per output image, Gemini Developer API paid tier, not batch.
+# `token_price_usd` (optional: input, text and image output, per million tokens) is what
+# upscale_image and layer_image book after a call, from the token counts Gemini returns; its
+# input price also puts input images into the estimate. Without the table neither happens.
+# If you override one of the two price tables, override both.
+# The "-preview" IDs are no longer listed there; they stay as fallbacks for
+# endpoints or projects that still serve only the preview names.
+
+default_tier = "nb2"
+
+[tiers.nb2]
+display_name = "Nano Banana 2 (Gemini 3.1 Flash Image)"
+family = "nb2"
+candidates = ["gemini-3.1-flash-image", "gemini-3.1-flash-image-preview"]
+max_resolution = "4k"
+max_reference_images = 3
+supports = { thinking = true, grounding = true, extreme_aspect = true, image_search = true }
+timeout_s = 60
+# $60 / 1M image tokens; 1K = 1120, 2K = 1680, 4K = 2520 tokens.
+price_usd = { "1k" = 0.067, "2k" = 0.101, "4k" = 0.151 }
+
+[tiers.nb3]
+display_name = "Nano Banana 3"
+family = "nb3"
+candidates = ["gemini-nano-banana-3"]
+max_resolution = "8k"
+max_reference_images = 14
+supports = { thinking = true, grounding = true, extreme_aspect = true, background = true, custom_size = true, image_search = true, mask = true }
+# Vertex AI's guide says 8K output (~67 MP) can take minutes and recommends a client
+# timeout of at least 300 s (or Cloud Storage output / streamGenerateContent). A shorter
+# timeout cuts the request while Google may already have generated and billed the image.
+timeout_s = 300
+# $30 / 1M image tokens, per the model page: 1K 0.0336, 2K 0.0504, 4K 0.113, 8K 0.3402.
+price_usd = { "1k" = 0.0336, "2k" = 0.0504, "4k" = 0.113, "8k" = 0.3402 }
+token_price_usd = { input = 1.5, text = 7.5, image = 30 }
+
+[tiers.pro]
+display_name = "Nano Banana Pro (Gemini 3 Pro Image)"
+family = "pro"
+candidates = ["gemini-3-pro-image", "gemini-3-pro-image-preview"]
+max_resolution = "4k"
+max_reference_images = 3
+supports = { thinking = false, grounding = true, extreme_aspect = false }
+timeout_s = 90
+# $120 / 1M image tokens; 1K and 2K = 1120, 4K = 2000 tokens.
+price_usd = { "1k" = 0.134, "2k" = 0.134, "4k" = 0.24 }
+
+[tiers.flash]
+display_name = "Nano Banana (Gemini 2.5 Flash Image)"
+family = "flash"
+candidates = ["gemini-2.5-flash-image"]
+max_resolution = "1k"
+max_reference_images = 3
+supports = { thinking = false, grounding = false, extreme_aspect = false }
+timeout_s = 60
+# $30 / 1M image tokens; up to 1024x1024 = 1290 tokens.
+price_usd = { "1k" = 0.039 }

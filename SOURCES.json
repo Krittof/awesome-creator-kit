@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "layout": "packages/<category-id>/<project-slug>/",
+  "note": "9 个已验证项目的纯源码快照（不含 .git 历史与构建缓存），按分类目录整合在本仓库内；原分散 Fork 不再作为入口。原始上游与锁定 commit 如下。",
+  "packages": [
+    {
+      "id": "dsh-image-gen",
+      "name": "dsh-image-gen（DSH 原生多模型画图插件）",
+      "directory": "packages/image/dsh-image-gen",
+      "category": "image",
+      "categoryLabel": "AI 画图",
+      "kind": "plugin",
+      "tags": [
+        "AI 画图",
+        "插件",
+        "验证:L2",
+        "DSH原生插件",
+        "多模型生图",
+        "图库画布",
+        "Apache-2.0"
+      ],
+      "platforms": {
+        "dsh": "native",
+        "qoder": "unsupported",
+        "workbuddy": "unsupported"
+      },
+      "verificationLevel": "L2",
+      "verificationSummary": "已验证 Krittof/dsh-image-gen 提交 SHA、Apache-2.0 许可与 388 文件静态安全扫描（0 IoC）；隔离构建与 124 个测试文件（1772 passed, 4 skipped）全通过；在隔离 --profile web 沙箱中通过 dsh 0.2.2-rc.5 完成插件安装与 --dump-config 配置注入验证。未调用付费云端生图或 ComfyUI 实际出图。",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/shanliuling/dsh-image-gen",
+      "originalPinnedCommit": "3d734c39a3e88a3715551d6278a3b5c562ba7a09",
+      "originalForkRepo": "Krittof/dsh-image-gen",
+      "fileCount": 388,
+      "bytes": 42580173,
+      "redactions": [
+        {
+          "path": "packages/image/dsh-image-gen/src/subscription/vendors/antigravity.ts",
+          "lines": [
+            33,
+            34
+          ],
+          "note": "Lines 33-34 upstream embedded Google OAuth client ID/secret constants replaced with placeholder literals to satisfy GitHub Push Protection; all other files byte-identical. Original values available in upstream source file at pinned commit.",
+          "upstreamUrl": "https://github.com/shanliuling/dsh-image-gen/blob/3d734c39a3e88a3715551d6278a3b5c562ba7a09/src/subscription/vendors/antigravity.ts"
+        }
+      ]
+    },
+    {
+      "id": "mcp-image",
+      "name": "mcp-image（多后端跨端生图 MCP）",
+      "directory": "packages/image/mcp-image",
+      "category": "image",
+      "categoryLabel": "AI 画图",
+      "kind": "mcp",
+      "tags": [
+        "AI 画图",
+        "MCP",
+        "验证:L2",
+        "多后端MCP",
+        "Gemini生图",
+        "OpenAI",
+        "MIT"
+      ],
+      "platforms": {
+        "dsh": "config",
+        "qoder": "config",
+        "workbuddy": "config"
+      },
+      "verificationLevel": "L2",
+      "verificationSummary": "已核验 Krittof/mcp-image 提交 SHA 与 MIT 许可，静态安全扫描无高危项；隔离 pnpm 冻结构建与锁定包 npx -y mcp-image@0.21.0 均通过 MCP 2025-11-25 stdio 握手并暴露 1 个工具（generate_image）；vitest 离线单测 401/408 通过（6 项 Windows 路径断言差异）。未调用付费云端生图接口。",
+      "license": "MIT",
+      "upstream": "https://github.com/shinpr/mcp-image",
+      "originalPinnedCommit": "d42edd0ff86192fd5d0706f6472439d081b1d7cb",
+      "originalForkRepo": "Krittof/mcp-image",
+      "fileCount": 71,
+      "bytes": 825262
+    },
+    {
+      "id": "nanobanana-mcp-server",
+      "name": "nanobanana-mcp-server（Gemini 生图 + 费用护栏）",
+      "directory": "packages/image/nanobanana-mcp-server",
+      "category": "image",
+      "categoryLabel": "AI 画图",
+      "kind": "mcp",
+      "tags": [
+        "AI 画图",
+        "MCP",
+        "验证:L2",
+        "Gemini生图",
+        "费用护栏",
+        "7工具MCP",
+        "MIT"
+      ],
+      "platforms": {
+        "dsh": "config",
+        "qoder": "config",
+        "workbuddy": "config"
+      },
+      "verificationLevel": "L2",
+      "verificationSummary": "已核验 Krittof/nanobanana-mcp-server 提交 SHA 与 MIT 许可，静态安全扫描无恶意 IoC；隔离 venv 与锁定 uvx ==0.7.1 均通过 MCP 2025-11-25 stdio 握手并暴露 7 个工具，源码确认 list_models(refresh=false) 纯本地不联网且与 list_images 均离线调用成功；pytest 离线测试 1541/1688 通过（98 项为 Windows POSIX API 差异）。",
+      "license": "MIT",
+      "upstream": "https://github.com/zhongweili/nanobanana-mcp-server",
+      "originalPinnedCommit": "d75e3046dde58362fc33328036de806246f0aaed",
+      "originalForkRepo": "Krittof/nanobanana-mcp-server",
+      "fileCount": 144,
+      "bytes": 1965479
+    },
+    {
+      "id": "seedream-mcp",
+      "name": "Seedream_MCP（火山方舟豆包生图 MCP）",
+      "directory": "packages/image/seedream-mcp",
+      "category": "image",
+      "categoryLabel": "AI 画图",
+      "kind": "mcp",
+      "tags": [
+        "AI 画图",
+        "MCP",
+        "验证:L2",
+        "火山方舟",
+        "豆包Seedream",
+        "多图融合",
+        "国内直连"
+      ],
+      "platforms": {
+        "dsh": "config",
+        "qoder": "config",
+        "workbuddy": "config"
+      },
+      "verificationLevel": "L2",
+      "verificationSummary": "已核验 Krittof/Seedream_MCP 提交 SHA 与 MIT 许可，静态安全扫描无恶意 IoC；Fork 隔离 venv（5.0.0-alpha.2）与 PyPI 锁定稳定版 uvx ==4.2.0 均通过 MCP 2025-11-25 stdio 握手并暴露 6 个中文工具，离线调用 get_model_info 成功返回能力快照；pytest 离线测试 4068/4184 通过（64 项为 Windows Web 流式文件与换行契约差异）。",
+      "license": "MIT",
+      "upstream": "https://github.com/tengmmvp/Seedream_MCP",
+      "originalPinnedCommit": "fb03e18849beacde0a558ec3d0c0b9bc141e2aa1",
+      "originalForkRepo": "Krittof/Seedream_MCP",
+      "fileCount": 362,
+      "bytes": 6251097
+    },
+    {
+      "id": "tscircuit-skill",
+      "name": "tscircuit + 官方 Skill（TypeScript 电路即代码）",
+      "directory": "packages/circuit/tscircuit-skill",
+      "category": "circuit",
+      "categoryLabel": "专业电路",
+      "kind": "skill",
+      "tags": [
+        "专业电路",
+        "Skill",
+        "验证:L3",
+        "TypeScript电路",
+        "L3制造包",
+        "Gerber/PCB",
+        "零APIKey"
+      ],
+      "platforms": {
+        "dsh": "config",
+        "qoder": "config",
+        "workbuddy": "config"
+      },
+      "verificationLevel": "L3",
+      "verificationSummary": "合并核验 Krittof/tscircuit-skill（MIT，commit a3e7a6aa...）技能落盘与 tscircuit 生态实跑：纯离线零外网产出 NE555 闪灯电路原理图 SVG、PCB SVG、组合预览图、Gerber ZIP、BOM/坐标 CSV、可读网表及 .kicad_sch/.kicad_pcb，9 元件 7 网络全部铜连通（17 铜线 15 过孔）。局限：本机未装 KiCad，未做 KiCad ERC/DRC 与 CAM 复检。",
+      "license": "MIT",
+      "upstream": "https://github.com/tscircuit/skill",
+      "originalPinnedCommit": "a3e7a6aa89c3521c1ac1fd0f32230f03e4bba95b",
+      "originalForkRepo": "Krittof/tscircuit-skill",
+      "fileCount": 119,
+      "bytes": 196553
+    },
+    {
+      "id": "kicad-mcp-server",
+      "name": "KiCAD-MCP-Server（stable 稳定快照 · 开源 KiCad MCP）",
+      "directory": "packages/circuit/kicad-mcp-server",
+      "category": "circuit",
+      "categoryLabel": "专业电路",
+      "kind": "mcp",
+      "tags": [
+        "专业电路",
+        "MCP",
+        "验证:L2",
+        "KiCad",
+        "stable快照",
+        "260工具MCP",
+        "MIT"
+      ],
+      "platforms": {
+        "dsh": "config",
+        "qoder": "config",
+        "workbuddy": "config"
+      },
+      "verificationLevel": "L2",
+      "verificationSummary": "已核验 Krittof/KiCAD-MCP-Server stable 分支（v2.10.0，069e08bf）SHA 与 MIT 许可；隔离 npm ci --ignore-scripts、tsc 构建与 210/210 TS 单测全部通过；在无 KiCad 环境下完成 MCP 2025-11-25 握手（readonly 90 工具、默认 260 工具、toolboxes=core 37 工具）且 list_tool_categories / list_toolboxes 均成功返回。由于本机未安装 KiCad 桌面端，pcbnew / IPC / ERC / DRC / Gerber 实板操作未执行。",
+      "license": "MIT",
+      "upstream": "https://github.com/mixelpixx/KiCAD-MCP-Server",
+      "originalPinnedCommit": "069e08bf48f44dc8ff648841eb76273d059b7e5d",
+      "originalForkRepo": "Krittof/KiCAD-MCP-Server",
+      "fileCount": 548,
+      "bytes": 7714787
+    },
+    {
+      "id": "kicad-happy",
+      "name": "kicad-happy（KiCad 审稿 / SPICE / EMC / 查料技能包）",
+      "directory": "packages/circuit/kicad-happy",
+      "category": "circuit",
+      "categoryLabel": "专业电路",
+      "kind": "skill",
+      "tags": [
+        "专业电路",
+        "Skill",
+        "验证:L2",
+        "KiCad审稿",
+        "SPICE仿真",
+        "EMC/BOM",
+        "零依赖Python"
+      ],
+      "platforms": {
+        "dsh": "config",
+        "qoder": "config",
+        "workbuddy": "config"
+      },
+      "verificationLevel": "L2",
+      "verificationSummary": "11 个 SKILL.md 规范与静态安全扫描全通过；使用 python -B -I 离线运行 analyze_schematic.py 与 analyze_pcb.py 解析真实 NE555 KiCad 文件均退出码 0，输出 9 条结构化审阅发现并产出结构化电路与 PCB 分析报告；核心 4 件套三端平铺安装通过。",
+      "license": "MIT",
+      "upstream": "https://github.com/aklofas/kicad-happy",
+      "originalPinnedCommit": "84dd153ff6bb4f9489d8d2d1876bdc94b338bda1",
+      "originalForkRepo": "Krittof/kicad-happy",
+      "fileCount": 1057,
+      "bytes": 10795093
+    },
+    {
+      "id": "easyeda-agent",
+      "name": "easyeda-agent（嘉立创 EDA 专业版开源自动化）",
+      "directory": "packages/circuit/easyeda-agent",
+      "category": "circuit",
+      "categoryLabel": "专业电路",
+      "kind": "mcp",
+      "tags": [
+        "专业电路",
+        "MCP",
+        "验证:L2",
+        "嘉立创EDA",
+        "15受控工具",
+        "安全白名单",
+        "MCP+Skill"
+      ],
+      "platforms": {
+        "dsh": "adapter",
+        "qoder": "adapter",
+        "workbuddy": "adapter"
+      },
+      "verificationLevel": "L2",
+      "verificationSummary": "核实未发布 npm（private: true）；mcp/ 在隔离环境通过 npm ci --ignore-scripts 与 12/12 单元测试；在隔离无密钥环境中完成双场景实测（缺失 EASYEDA_BIN 立即 ENOENT 退出；离线 mock CLI 下 MCP 2025-11-25 握手成功，准确暴露 15 个受控工具并过滤掉 debug.exec_js）。未在嘉立创 EDA 桌面端实测 GUI 画图。",
+      "license": "MIT（含 extension/src/beautify/ 第三方 Apache-2.0 声明）",
+      "upstream": "https://github.com/zhoushoujianwork/easyeda-agent",
+      "originalPinnedCommit": "add9e801a3351d8d56f85c3bb6a3749bca8f22c3",
+      "originalForkRepo": "Krittof/easyeda-agent",
+      "fileCount": 1823,
+      "bytes": 40286776
+    },
+    {
+      "id": "diagram-design",
+      "name": "diagram-design（出版级 SVG 架构图 Skill + 几何校验）",
+      "directory": "packages/general/diagram-design",
+      "category": "general",
+      "categoryLabel": "通用效率",
+      "kind": "skill",
+      "tags": [
+        "通用效率",
+        "Skill",
+        "验证:L3",
+        "出版级SVG",
+        "架构流程图",
+        "几何防重叠",
+        "L3实测出图"
+      ],
+      "platforms": {
+        "dsh": "config",
+        "qoder": "config",
+        "workbuddy": "config"
+      },
+      "verificationLevel": "L3",
+      "verificationSummary": "Skill 规范 + 几何校验脚本 + 本地 SVG 渲染，非扩散模型生图。已核验 Krittof/diagram-design 提交 SHA 与 MIT 许可；按 SKILL.md 规则构建离线中文架构图 离线 SVG 架构图与渲染 PNG 样本，通过 python -B -I verify_geometry.py（0 findings）与 self_check.py --offline（OK），并用本机 Chrome 渲染 离线 SVG 架构图与渲染 PNG 样本 完成人工视觉复核。",
+      "license": "MIT",
+      "upstream": "https://github.com/cathrynlavery/diagram-design",
+      "originalPinnedCommit": "aadb0331b392a43329d6bae45f5976e22a519a24",
+      "originalForkRepo": "Krittof/diagram-design",
+      "fileCount": 857,
+      "bytes": 36000174
+    }
+  ]
+}

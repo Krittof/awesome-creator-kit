@@ -1,0 +1,82 @@
+{
+  "name": "mcp-image",
+  "mcpName": "io.github.shinpr/mcp-image",
+  "version": "0.21.0",
+  "packageManager": "pnpm@11.24.0",
+  "description": "MCP server for AI image generation",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "mcp-image": "dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "image-generation",
+    "generative-ai",
+    "image-editing",
+    "prompt-enhancement",
+    "gemini",
+    "google-ai",
+    "openai",
+    "gpt-image-2.6",
+    "nano-banana",
+    "claude-code",
+    "cursor",
+    "codex",
+    "typescript",
+    "agent-skills",
+    "skills"
+  ],
+  "author": "Shinsuke Kagawa",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shinpr/mcp-image.git"
+  },
+  "files": [
+    "dist/**/*",
+    "!dist/**/*.test.js",
+    "!dist/**/*.test.d.ts",
+    "!dist/__tests__",
+    "!dist/tests",
+    "bin",
+    "skills"
+  ],
+  "scripts": {
+    "prepare": "husky",
+    "build": "tsc",
+    "link": "pnpm run build && pnpm link",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "biome format --write src",
+    "format:check": "biome format src",
+    "lint": "biome lint src",
+    "lint:fix": "biome lint --write src",
+    "check": "biome check src",
+    "check:fix": "biome check --write src",
+    "check:unused": "knip",
+    "check:all": "pnpm run check && pnpm run check:unused && pnpm run build && pnpm run test"
+  },
+  "dependencies": {
+    "@google/genai": "^3.11.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "openai": "^7.77.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^22.20.8",
+    "husky": "^9.1.7",
+    "knip": "^6.56.2",
+    "lint-staged": "^17.7.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
+  },
+  "lint-staged": {
+    "src/**/*.{ts,tsx}": "biome check --write --no-errors-on-unmatched"
+  }
+}

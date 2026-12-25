@@ -1,0 +1,169 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { exportSelectionPreview } from '../src/client/canvas/canvas-export.js'
+import { CANVAS_SYNC_HEARTBEAT_MS, startCanvasSync, type CanvasSyncSource } from '../src/client/canvas/canvas-sync.js'
+import type { CanvasImageNode, CanvasNode } from '../src/client/canvas/canvas-types.js'
+import { CANVAS_STATE_ROUTE } from '../src/shared.js'
+
+vi.mock('../src/client/canvas/canvas-export.js', async original => ({
+  ...await original<typeof import('../src/client/canvas/canvas-export.js')>(),
+  exportSelectionPreview: vi.fn(async () => 'data:image/jpeg;base64,AQID'),
+}))
+
+afterEach(() => {
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
+
+function makeImageNode(n: number, selected: boolean): CanvasImageNode {
+  return {
+    id: `img-${n}`,
+    type: 'image',
+    position: { x: n * 100, y: 0 },
+    width: 300,
+    height: 300,
+    selected,
+    data: {
+      kind: 'image',
+      name: `image-${n}`,
+      src: `data:image/png;base64,AA${n}=`,
+      naturalWidth: 1024,
+      naturalHeight: 1024,
+    },
+  }
+}
+
+function fixture(count: number, selectedCount = count) {
+  let nodes: CanvasNode[] = Array.from({ length: count }, (_, n) => makeImageNode(n, n < selectedCount))
+  const listeners = new Set<() => void>()
+  const source: CanvasSyncSource = {
+    id: 'rf-test',
+    getNodes: () => nodes,
+    getSelectedNodes: () => nodes.filter(node => node.selected),
+    subscribe: listener => {
+      listeners.add(listener)
+      return () => { listeners.delete(listener) }
+    },
+  }
+
+  const pushes: any[] = []
+  const heartbeats: string[] = []
+  const heartbeatState = { known: true }
+  let uploads = 0
+  const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+    if (url.startsWith('data:')) return new Response(new Uint8Array([1, 2, 3]), { headers: { 'content-type': 'image/png' } })
+    if (url === CANVAS_STATE_ROUTE) {
+      pushes.push(JSON.parse(String(init?.body)))
+      return Response.json({ ok: true })
+    }
+    if (url.startsWith(`${CANVAS_STATE_ROUTE}?`)) {
+      heartbeats.push(String(url))
+      return Response.json({ known: heartbeatState.known })
+    }
+    if (!init?.method || init.method === 'GET') return Response.json({ maxImageBytes: 5_000_000 })
+    uploads += 1
+    return Response.json({
+      attachment: { attachmentId: `sha256:${uploads}`, mediaType: 'image/png', bytes: 3, width: 1024, height: 1024 },
+    })
+  })
+  vi.stubGlobal('fetch', fetchMock)
+
+  return {
+    source,
+    pushes,
+    heartbeats,
+    heartbeatState,
+    setNodes(next: CanvasNode[]) {
+      nodes = next
+      for (const listener of listeners) listener()
+    },
+  }
+}
+
+describe('React Flow canvas selection sync', () => {
+  it('uploads selected originals as durable references', async () => {
+    vi.useFakeTimers()
+    const f = fixture(4)
+    const stop = startCanvasSync(f.source)
+    await vi.advanceTimersByTimeAsync(2000)
+    const ready = f.pushes.findLast(p => p.selectionStatus === 'ready')
+    expect(ready?.selection.items.map((item: any) => item.attachment?.attachmentId)).toEqual([
+      'sha256:1', 'sha256:2', 'sha256:3', 'sha256:4',
+    ])
+    stop()
+  })
+
+  it('includes a rendered preview screenshot for mixed selections (image + draw)', async () => {
+    vi.useFakeTimers()
+    const f = fixture(1, 1)
+    const stop = startCanvasSync(f.source)
+    f.setNodes([
+      makeImageNode(0, true),
+      {
+        id: 'draw-1',
+        type: 'draw',
+        position: { x: 10, y: 10 },
+        width: 100,
+        height: 100,
+        selected: true,
+        data: { kind: 'draw', strokes: [{ id: 's1', color: '#ef4444', size: 6, points: [[0, 0, 0.5], [50, 50, 0.5]] }] },
+      },
+    ])
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(f.pushes.some(push => push.selectionImage === 'data:image/jpeg;base64,AQID')).toBe(true)
+    stop()
+  })
+
+  it('includes a rendered preview screenshot for image-only selections', async () => {
+    vi.useFakeTimers()
+    const f = fixture(2, 2)
+    const stop = startCanvasSync(f.source)
+    await vi.advanceTimersByTimeAsync(2000)
+    const ready = f.pushes.findLast(p => p.selectionStatus === 'ready')
+    expect(ready?.selectionImage).toBe('data:image/jpeg;base64,AQID')
+    stop()
+  })
+
+  it('re-exports the preview and pushes state when a selected node moves or changes geometry', async () => {
+    vi.useFakeTimers()
+    const previewSpy = vi.mocked(exportSelectionPreview)
+    previewSpy.mockClear()
+    const f = fixture(1, 1)
+    const stop = startCanvasSync(f.source)
+    await vi.advanceTimersByTimeAsync(2000)
+    const callsBefore = previewSpy.mock.calls.length
+    const pushesBefore = f.pushes.length
+    expect(callsBefore).toBe(1)
+
+    f.setNodes([{ ...makeImageNode(0, true), position: { x: 240, y: 120 } }])
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(previewSpy.mock.calls.length).toBeGreaterThan(callsBefore)
+    expect(f.pushes.length).toBeGreaterThan(pushesBefore)
+    stop()
+  })
+
+  it('forces a full state push when the heartbeat reports an unknown instance', async () => {
+    vi.useFakeTimers()
+    const f = fixture(1, 0)
+    const stop = startCanvasSync(f.source)
+    await vi.advanceTimersByTimeAsync(700)
+    const pushesBefore = f.pushes.length
+    f.heartbeatState.known = false
+    await vi.advanceTimersByTimeAsync(CANVAS_SYNC_HEARTBEAT_MS)
+    expect(f.heartbeats).toHaveLength(1)
+    expect(f.pushes.length).toBeGreaterThan(pushesBefore)
+    expect(f.pushes.at(-1)).toMatchObject({ connected: true, nodeCount: 1 })
+    stop()
+  })
+
+  it('does not re-push when the heartbeat reports a known instance', async () => {
+    vi.useFakeTimers()
+    const f = fixture(1, 0)
+    const stop = startCanvasSync(f.source)
+    await vi.advanceTimersByTimeAsync(700)
+    const pushesBefore = f.pushes.length
+    await vi.advanceTimersByTimeAsync(CANVAS_SYNC_HEARTBEAT_MS)
+    expect(f.heartbeats).toHaveLength(1)
+    expect(f.pushes).toHaveLength(pushesBefore)
+    stop()
+  })
+})
