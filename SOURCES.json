@@ -29,7 +29,6 @@
       "license": "Apache-2.0",
       "upstream": "https://github.com/shanliuling/dsh-image-gen",
       "originalPinnedCommit": "3d734c39a3e88a3715551d6278a3b5c562ba7a09",
-      "originalForkRepo": "Krittof/dsh-image-gen",
       "fileCount": 388,
       "bytes": 42580173,
       "redactions": [
@@ -70,7 +69,6 @@
       "license": "MIT",
       "upstream": "https://github.com/shinpr/mcp-image",
       "originalPinnedCommit": "d42edd0ff86192fd5d0706f6472439d081b1d7cb",
-      "originalForkRepo": "Krittof/mcp-image",
       "fileCount": 71,
       "bytes": 825262
     },
@@ -100,7 +98,6 @@
       "license": "MIT",
       "upstream": "https://github.com/zhongweili/nanobanana-mcp-server",
       "originalPinnedCommit": "d75e3046dde58362fc33328036de806246f0aaed",
-      "originalForkRepo": "Krittof/nanobanana-mcp-server",
       "fileCount": 144,
       "bytes": 1965479
     },
@@ -130,7 +127,6 @@
       "license": "MIT",
       "upstream": "https://github.com/tengmmvp/Seedream_MCP",
       "originalPinnedCommit": "fb03e18849beacde0a558ec3d0c0b9bc141e2aa1",
-      "originalForkRepo": "Krittof/Seedream_MCP",
       "fileCount": 362,
       "bytes": 6251097
     },
@@ -160,7 +156,6 @@
       "license": "MIT",
       "upstream": "https://github.com/tscircuit/skill",
       "originalPinnedCommit": "a3e7a6aa89c3521c1ac1fd0f32230f03e4bba95b",
-      "originalForkRepo": "Krittof/tscircuit-skill",
       "fileCount": 119,
       "bytes": 196553
     },
@@ -190,7 +185,6 @@
       "license": "MIT",
       "upstream": "https://github.com/mixelpixx/KiCAD-MCP-Server",
       "originalPinnedCommit": "069e08bf48f44dc8ff648841eb76273d059b7e5d",
-      "originalForkRepo": "Krittof/KiCAD-MCP-Server",
       "fileCount": 548,
       "bytes": 7714787
     },
@@ -220,7 +214,6 @@
       "license": "MIT",
       "upstream": "https://github.com/aklofas/kicad-happy",
       "originalPinnedCommit": "84dd153ff6bb4f9489d8d2d1876bdc94b338bda1",
-      "originalForkRepo": "Krittof/kicad-happy",
       "fileCount": 1057,
       "bytes": 10795093
     },
@@ -250,7 +243,6 @@
       "license": "MIT（含 extension/src/beautify/ 第三方 Apache-2.0 声明）",
       "upstream": "https://github.com/zhoushoujianwork/easyeda-agent",
       "originalPinnedCommit": "add9e801a3351d8d56f85c3bb6a3749bca8f22c3",
-      "originalForkRepo": "Krittof/easyeda-agent",
       "fileCount": 1823,
       "bytes": 40286776
     },
@@ -280,7 +272,6 @@
       "license": "MIT",
       "upstream": "https://github.com/cathrynlavery/diagram-design",
       "originalPinnedCommit": "aadb0331b392a43329d6bae45f5976e22a519a24",
-      "originalForkRepo": "Krittof/diagram-design",
       "fileCount": 857,
       "bytes": 36000174,
       "formattingNote": "6 upstream example HTML files under skills/diagram-design/assets had single lines >50k chars of repeated SVG tags; whitespace-only line breaks inserted between >< so installer anti-truncation guard passes (SVG geometry/rendering unchanged). Upstream originals at pinned commit."
