@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三端 Agent 画图 / 视频 / 电路接入拓扑</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #F6F5F1;
+      --color-ink:     #20242A;
+      --color-muted:   #525A66;
+      --color-soft:    #646D7A;
+      --color-indigo:  #4852BA;
+      --color-emerald: #2AA16E;
+      --color-amber:   #C27C1B;
+      --font-sans:     'Microsoft YaHei', 'PingFang SC', sans-serif;
+      --font-mono:     'Consolas', 'Courier New', monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+    }
+
+    .frame { max-width: 1168px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: var(--font-sans);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--color-ink);
+      margin-bottom: 14px;
+    }
+
+    svg { width: 100%; min-width: 1120px; display: block; }
+
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">ARCHITECTURE · DIAGRAM-DESIGN SKILL · OFFLINE SVG</p>
+    <h1>三端 Agent 画图 / 视频 / 电路接入拓扑</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1120 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-design-sample-title diagram-design-sample-desc">
+        <title id="diagram-design-sample-title">三端 Agent 画图 / 视频 / 电路接入拓扑</title>
+        <desc id="diagram-design-sample-desc">展示 DSH、Qoder 与 WorkBuddy 三个 Agent 客户端如何通过原生插件、MCP 协议桥与 SKILL.md 规范接入图像、视频与电路 EDA 工具链，并经过 L0-L3 隔离安全边界校验。</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#525A66"/>
+          </marker>
+          <marker id="arrow-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#4852BA"/>
+          </marker>
+          <marker id="arrow-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2AA16E"/>
+          </marker>
+          <marker id="arrow-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#C27C1B"/>
+          </marker>
+        </defs>
+
+        <!-- 1. Paper background -->
+        <rect width="100%" height="100%" fill="#F6F5F1"/>
+
+        <!-- 2. Flat tier zones (max 3, drawn before arrows and nodes) -->
+        <rect x="32" y="28" width="256" height="440" rx="8" fill="rgba(32,36,42,0.02)" stroke="rgba(32,36,42,0.14)" stroke-width="1"/>
+        <rect x="44" y="32" width="136" height="12" rx="2" fill="#F6F5F1"/>
+        <text x="112" y="41" fill="#646D7A" font-size="8" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" letter-spacing="0.10em">01 · 三端 AGENT 宿主</text>
+
+        <rect x="424" y="28" width="272" height="440" rx="8" fill="rgba(32,36,42,0.02)" stroke="rgba(32,36,42,0.14)" stroke-width="1"/>
+        <rect x="436" y="32" width="140" height="12" rx="2" fill="#F6F5F1"/>
+        <text x="506" y="41" fill="#646D7A" font-size="8" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" letter-spacing="0.10em">02 · 统一接入协议层</text>
+
+        <rect x="816" y="28" width="272" height="440" rx="8" fill="rgba(32,36,42,0.02)" stroke="rgba(32,36,42,0.14)" stroke-width="1"/>
+        <rect x="828" y="32" width="160" height="12" rx="2" fill="#F6F5F1"/>
+        <text x="908" y="41" fill="#646D7A" font-size="8" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" letter-spacing="0.10em">03 · 创作工具链与安全边界</text>
+
+        <!-- 3. Orthogonal connectors (drawn before nodes) -->
+        <!-- Channel 1: Col 1 (right=272) -> Col 2 (left=440) -->
+        <!-- Arrow 1: DSH -> DSH 原生插件包 -->
+        <line x1="272" y1="96" x2="438" y2="96" stroke="#525A66" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+        <!-- Arrow 2: DSH -> MCP 标准协议桥 -->
+        <path d="M 272,136 H 312 Q 320,136 320,144 V 220 Q 320,228 328,228 H 438" fill="none" stroke="#4852BA" stroke-width="1.4" marker-end="url(#arrow-indigo)"/>
+
+        <!-- Arrow 3: Qoder -> MCP 标准协议桥 -->
+        <line x1="272" y1="260" x2="438" y2="260" stroke="#4852BA" stroke-width="1.5" marker-end="url(#arrow-indigo)"/>
+
+        <!-- Arrow 4: Qoder -> SKILL.md 跨端规范 -->
+        <path d="M 272,288 H 348 Q 356,288 356,296 V 388 Q 356,396 364,396 H 438" fill="none" stroke="#2AA16E" stroke-width="1.4" marker-end="url(#arrow-emerald)"/>
+
+        <!-- Arrow 5: WorkBuddy -> MCP 标准协议桥 (with clean hop over x=356 at y=372) -->
+        <path d="M 272,372 H 348 a 8,8 0 0,1 16,0 H 384 Q 392,372 392,364 V 292 Q 392,284 400,284 H 438" fill="none" stroke="#4852BA" stroke-width="1.4" marker-end="url(#arrow-indigo)"/>
+
+        <!-- Arrow 6: WorkBuddy -> SKILL.md 跨端规范 -->
+        <line x1="272" y1="428" x2="438" y2="428" stroke="#2AA16E" stroke-width="1.5" marker-end="url(#arrow-emerald)"/>
+
+        <!-- Channel 2: Col 2 (right=680) -> Col 3 (left=832) -->
+        <!-- Arrow 7: DSH 原生插件包 -> 图像与 SVG 架构图 -->
+        <line x1="680" y1="100" x2="830" y2="100" stroke="#525A66" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+        <!-- Arrow 8: MCP 标准协议桥 -> 视频与电路工具链 -->
+        <line x1="680" y1="248" x2="830" y2="248" stroke="#4852BA" stroke-width="1.5" marker-end="url(#arrow-indigo)"/>
+
+        <!-- Arrow 9: SKILL.md 跨端规范 -> 图像与 SVG 架构图 (vertical bridge over y=248) -->
+        <path d="M 680,372 H 784 Q 792,372 792,364 V 256 a 8,8 0 0,1 0,-16 V 144 Q 792,136 800,136 H 830" fill="none" stroke="#2AA16E" stroke-width="1.4" marker-end="url(#arrow-emerald)"/>
+
+        <!-- Arrow 10: MCP 标准协议桥 -> 沙箱隔离与 L0-L3 验收 (dashed amber, vertical bridge over y=372) -->
+        <path d="M 680,284 H 720 Q 728,284 728,292 V 364 a 8,8 0 0,1 0,16 V 388 Q 728,396 736,396 H 830" fill="none" stroke="#C27C1B" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow-amber)"/>
+
+        <!-- Arrow 11: SKILL.md 跨端规范 -> 沙箱隔离与 L0-L3 验收 (dashed amber) -->
+        <line x1="680" y1="424" x2="830" y2="424" stroke="#C27C1B" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow-amber)"/>
+
+        <!-- 4. Arrow labels (paper masks with 6-10px gap, drawn before nodes) -->
+        <rect x="320" y="76" width="72" height="12" rx="2" fill="#F6F5F1"/>
+        <text x="356" y="85" fill="#525A66" font-size="8" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.06em">DSH BUNDLE</text>
+
+        <rect x="316" y="240" width="80" height="12" rx="2" fill="#F6F5F1"/>
+        <text x="356" y="249" fill="#4852BA" font-size="8" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.06em">STDIO / HTTP</text>
+
+        <rect x="318" y="408" width="76" height="12" rx="2" fill="#F6F5F1"/>
+        <text x="356" y="417" fill="#2AA16E" font-size="8" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.06em">LOCAL SKILL</text>
+
+        <rect x="720" y="80" width="72" height="12" rx="2" fill="#F6F5F1"/>
+        <text x="756" y="89" fill="#525A66" font-size="8" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.06em">NATIVE UI</text>
+
+        <rect x="704" y="228" width="76" height="12" rx="2" fill="#F6F5F1"/>
+        <text x="742" y="237" fill="#4852BA" font-size="8" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.06em">TOOLS / LIST</text>
+
+        <rect x="716" y="432" width="80" height="12" rx="2" fill="#F6F5F1"/>
+        <text x="756" y="441" fill="#C27C1B" font-size="8" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.06em">VERIFY GATE</text>
+
+        <!-- 5. Nodes (drawn last so connectors tuck cleanly behind borders) -->
+        <!-- Column 1: 3 Agent Hosts -->
+        <!-- Node 1: DSH -->
+        <rect x="48" y="64" width="224" height="104" rx="6" fill="#F6F5F1"/>
+        <rect x="48" y="64" width="224" height="104" rx="6" fill="#FFFFFF" stroke="#20242A" stroke-width="1.2"/>
+        <rect x="56" y="72" width="44" height="12" rx="2" fill="transparent" stroke="rgba(32,36,42,0.35)" stroke-width="0.8"/>
+        <text x="78" y="81" fill="#525A66" font-size="7" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.08em">HOST</text>
+        <text x="160" y="114" fill="#20242A" font-size="13" font-weight="600" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle">DSH (DeepSeek Harness)</text>
+        <text x="160" y="138" fill="#525A66" font-size="10" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle">Plugin · MCP · SKILL.md</text>
+
+        <!-- Node 2: Qoder -->
+        <rect x="48" y="208" width="224" height="104" rx="6" fill="#F6F5F1"/>
+        <rect x="48" y="208" width="224" height="104" rx="6" fill="#FFFFFF" stroke="#20242A" stroke-width="1.2"/>
+        <rect x="56" y="216" width="44" height="12" rx="2" fill="transparent" stroke="rgba(32,36,42,0.35)" stroke-width="0.8"/>
+        <text x="78" y="225" fill="#525A66" font-size="7" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.08em">HOST</text>
+        <text x="160" y="258" fill="#20242A" font-size="13" font-weight="600" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle">Qoder CLI / IDE</text>
+        <text x="160" y="282" fill="#525A66" font-size="10" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle">MCP · .qoder/skills</text>
+
+        <!-- Node 3: WorkBuddy -->
+        <rect x="48" y="352" width="224" height="100" rx="6" fill="#F6F5F1"/>
+        <rect x="48" y="352" width="224" height="100" rx="6" fill="#FFFFFF" stroke="#20242A" stroke-width="1.2"/>
+        <rect x="56" y="360" width="44" height="12" rx="2" fill="transparent" stroke="rgba(32,36,42,0.35)" stroke-width="0.8"/>
+        <text x="78" y="369" fill="#525A66" font-size="7" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.08em">HOST</text>
+        <text x="160" y="400" fill="#20242A" font-size="13" font-weight="600" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle">WorkBuddy 桌面端</text>
+        <text x="160" y="424" fill="#525A66" font-size="10" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle">内置生图 · Skill · MCP</text>
+
+        <!-- Column 2: 3 Protocol Adapters (2 Focal Nodes max: MCP & SKILL.md) -->
+        <!-- Node 4: Native Plugin -->
+        <rect x="440" y="64" width="240" height="104" rx="6" fill="#F6F5F1"/>
+        <rect x="440" y="64" width="240" height="104" rx="6" fill="#FFFFFF" stroke="#525A66" stroke-width="1.2"/>
+        <rect x="448" y="72" width="52" height="12" rx="2" fill="transparent" stroke="rgba(82,90,102,0.40)" stroke-width="0.8"/>
+        <text x="474" y="81" fill="#525A66" font-size="7" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.08em">NATIVE</text>
+        <text x="560" y="114" fill="#20242A" font-size="13" font-weight="600" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle">DSH 原生插件包</text>
+        <text x="560" y="138" fill="#525A66" font-size="10" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle">cordis.patch.yml · Web UI</text>
+
+        <!-- Node 5: Focal 1 - MCP Protocol Bridge (Indigo #4852BA) -->
+        <rect x="440" y="208" width="240" height="104" rx="6" fill="#F6F5F1"/>
+        <rect x="440" y="208" width="240" height="104" rx="6" fill="rgba(72,82,186,0.08)" stroke="#4852BA" stroke-width="1.6"/>
+        <rect x="448" y="216" width="44" height="12" rx="2" fill="transparent" stroke="rgba(72,82,186,0.50)" stroke-width="0.8"/>
+        <text x="470" y="225" fill="#4852BA" font-size="7" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.08em">MCP</text>
+        <text x="560" y="258" fill="#20242A" font-size="13" font-weight="600" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle">MCP 标准协议桥</text>
+        <text x="560" y="282" fill="#4852BA" font-size="10" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle">stdio / HTTP · 工具按需发现</text>
+
+        <!-- Node 6: Focal 2 - SKILL.md (Emerald #2AA16E) -->
+        <rect x="440" y="352" width="240" height="100" rx="6" fill="#F6F5F1"/>
+        <rect x="440" y="352" width="240" height="100" rx="6" fill="rgba(42,161,110,0.08)" stroke="#2AA16E" stroke-width="1.6"/>
+        <rect x="448" y="360" width="48" height="12" rx="2" fill="transparent" stroke="rgba(42,161,110,0.50)" stroke-width="0.8"/>
+        <text x="472" y="369" fill="#2AA16E" font-size="7" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.08em">SKILL</text>
+        <text x="560" y="400" fill="#20242A" font-size="13" font-weight="600" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle">SKILL.md 跨端规范</text>
+        <text x="560" y="424" fill="#2AA16E" font-size="10" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle">零平台锁定 · 离线脚本校验</text>
+
+        <!-- Column 3: 3 Toolchains & Safety Boundary -->
+        <!-- Node 7: Image & Vector Diagrams -->
+        <rect x="832" y="64" width="240" height="104" rx="6" fill="#F6F5F1"/>
+        <rect x="832" y="64" width="240" height="104" rx="6" fill="#FFFFFF" stroke="#20242A" stroke-width="1.2"/>
+        <rect x="840" y="72" width="48" height="12" rx="2" fill="transparent" stroke="rgba(32,36,42,0.35)" stroke-width="0.8"/>
+        <text x="864" y="81" fill="#525A66" font-size="7" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.08em">IMAGE</text>
+        <text x="952" y="114" fill="#20242A" font-size="13" font-weight="600" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle">图像与 SVG 架构图</text>
+        <text x="952" y="138" fill="#525A66" font-size="9.5" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle">dsh-image-gen · diagram-design</text>
+
+        <!-- Node 8: Video & Circuit EDA -->
+        <rect x="832" y="208" width="240" height="104" rx="6" fill="#F6F5F1"/>
+        <rect x="832" y="208" width="240" height="104" rx="6" fill="#FFFFFF" stroke="#20242A" stroke-width="1.2"/>
+        <rect x="840" y="216" width="68" height="12" rx="2" fill="transparent" stroke="rgba(32,36,42,0.35)" stroke-width="0.8"/>
+        <text x="874" y="225" fill="#525A66" font-size="7" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.08em">VIDEO / EDA</text>
+        <text x="952" y="258" fill="#20242A" font-size="13" font-weight="600" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle">视频与电路工具链</text>
+        <text x="952" y="282" fill="#525A66" font-size="9.5" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle">Remotion · KiCAD-MCP · TSCircuit</text>
+
+        <!-- Node 9: L0-L3 Safety & Verification Boundary (Amber dashed) -->
+        <rect x="832" y="352" width="240" height="100" rx="6" fill="#F6F5F1"/>
+        <rect x="832" y="352" width="240" height="100" rx="6" fill="rgba(194,124,27,0.08)" stroke="#C27C1B" stroke-width="1.4" stroke-dasharray="5,3"/>
+        <rect x="840" y="360" width="76" height="12" rx="2" fill="transparent" stroke="rgba(194,124,27,0.50)" stroke-width="0.8"/>
+        <text x="878" y="369" fill="#C27C1B" font-size="7" font-family="'Consolas', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.08em">L0-L3 GATE</text>
+        <text x="952" y="400" fill="#20242A" font-size="13" font-weight="600" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle">沙箱隔离与 L0-L3 验收</text>
+        <text x="952" y="424" fill="#C27C1B" font-size="10" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle">独立假 HOME · 零密钥 · 几何门禁</text>
+
+        <!-- 6. Horizontal legend strip at bottom -->
+        <line x1="32" y1="496" x2="1088" y2="496" stroke="rgba(32,36,42,0.14)" stroke-width="1"/>
+        <text x="32" y="524" fill="#646D7A" font-size="8.5" font-family="'Consolas', 'Courier New', monospace" letter-spacing="0.12em">LEGEND</text>
+
+        <line x1="116" y1="520" x2="148" y2="520" stroke="#4852BA" stroke-width="1.6"/>
+        <text x="156" y="524" fill="#20242A" font-size="10.5" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif">MCP 标准协议路由</text>
+
+        <line x1="320" y1="520" x2="352" y2="520" stroke="#2AA16E" stroke-width="1.6"/>
+        <text x="360" y="524" fill="#20242A" font-size="10.5" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif">SKILL.md 跨端能力</text>
+
+        <line x1="528" y1="520" x2="560" y2="520" stroke="#525A66" stroke-width="1.4"/>
+        <text x="568" y="524" fill="#20242A" font-size="10.5" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif">DSH 原生插件绑定</text>
+
+        <line x1="728" y1="520" x2="760" y2="520" stroke="#C27C1B" stroke-width="1.4" stroke-dasharray="5,4"/>
+        <text x="768" y="524" fill="#20242A" font-size="10.5" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif">L0-L3 隔离验证与安全门禁</text>
+
+        <text x="32" y="564" fill="#646D7A" font-size="9.5" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif">说明：本示例按 diagram-design SKILL.md 规则构建（4px 栅格 / 正交布线 / 离线内联 SVG），经 verify_geometry.py 与 self_check.py 校验，非扩散模型生图。</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

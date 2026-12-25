@@ -1,0 +1,418 @@
+{
+  "generated_at": "2026-12-25T10:35:40.676Z",
+  "circuit_name": "NE555 Astable Timer LED Blinker (5V input, local auto_local routing)",
+  "description": "8-pin NE555 chip (SOIC-8 footprint) in astable configuration with RA=100k, RB=10k, C1=10uF timing cap, C2=10nF control-pin bypass, C3=100nF supply decoupling, R3=330 ohm LED series resistor, D1 0603 LED, and J1 2-pin power header. Footprints resolved locally via @tscircuit/footprinter strings (soic8, 0603, 0805, pinrow2_nopinlabels).",
+  "package_versions": {
+    "@tscircuit/core": "0.0.2559",
+    "tscircuit": "0.0.3389",
+    "@tscircuit/cli": "0.1.2516",
+    "circuit-to-svg": "0.0.481",
+    "circuit-json": "0.0.575",
+    "@tscircuit/props": "0.0.756",
+    "@resvg/resvg-js": "2.6.2",
+    "node": "v24.21.0",
+    "platform": "win32 10.0.26300 x64"
+  },
+  "install_info": {
+    "command": "npm install --ignore-scripts --save-exact --no-audit --no-fund --cache .npm-cache @tscircuit/core@0.0.2559 tscircuit@0.0.3389",
+    "npm_log_summary": "added 278 packages in 32s; exit code 0",
+    "peer_warnings": "npm warn ERESOLVE overriding peer dependency (jscad-electronics peer @tscircuit/alphabet ^0.0.24 vs 0.0.25 and circuit-json peer mismatch); npm resolved without failing. Deprecation warning for mathjax-full@3.2.2.",
+    "node_modules_stats": {
+      "bytes": 862864437,
+      "files": 20863,
+      "dirs": 2215
+    },
+    "npm_cache_stats": {
+      "bytes": 406015090,
+      "files": 1016,
+      "dirs": 1456
+    },
+    "package_json_dependencies": {
+      "@tscircuit/core": "0.0.2559",
+      "tscircuit": "0.0.3389"
+    }
+  },
+  "offline_enforcement": {
+    "parts_engine_disabled": true,
+    "use_cloud_autorouter": false,
+    "board_autorouter_prop": "auto_local (local: true, groupMode: subcircuit in core getPresetAutoroutingConfig)",
+    "cdn_loading_disabled": true,
+    "fetch_calls_attempted_during_programmatic_build": [],
+    "child_process_proxy_guard": "NODE_USE_ENV_PROXY=1 with HTTP(S)_PROXY=http://127.0.0.1:9 for CLI subprocesses"
+  },
+  "counts": {
+    "source_components": 9,
+    "source_ports": 24,
+    "source_traces": 24,
+    "pcb_components": 9,
+    "pcb_traces": 17,
+    "pcb_vias": 15,
+    "pcb_smt_pads": 22,
+    "pcb_plated_holes": 2,
+    "nets": [
+      "DISCH",
+      "TRIG",
+      "CONT",
+      "VCC",
+      "OUT",
+      "LED_A",
+      "GND"
+    ],
+    "net_count": 7
+  },
+  "verification": {
+    "tscircuit_error_elements_count": 0,
+    "tscircuit_error_elements": [],
+    "tscircuit_warning_elements_count": 3,
+    "tscircuit_warnings": [
+      {
+        "type": "schematic_missing_sheet_warning",
+        "message": "No <schematicsheet> was found. Add a <schematicsheet> to define the schematic drawing area."
+      },
+      {
+        "type": "source_missing_manufacturer_part_number_warning",
+        "message": "<pinheader#0 name=\".J1\" /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace."
+      },
+      {
+        "type": "source_missing_manufacturer_part_number_warning",
+        "message": "<led#110 name=\".D1\" /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace."
+      }
+    ],
+    "full_copper_connectivity_all_nets_routed": true,
+    "per_net_connectivity": [
+      {
+        "connectivity_group": "connectivity_net18",
+        "source_port_count": 3,
+        "all_source_ports_in_one_copper_net": true,
+        "distinct_full_copper_nets": 1,
+        "connected_pcb_port_count": 3
+      },
+      {
+        "connectivity_group": "connectivity_net20",
+        "source_port_count": 4,
+        "all_source_ports_in_one_copper_net": true,
+        "distinct_full_copper_nets": 1,
+        "connected_pcb_port_count": 4
+      },
+      {
+        "connectivity_group": "connectivity_net22",
+        "source_port_count": 2,
+        "all_source_ports_in_one_copper_net": true,
+        "distinct_full_copper_nets": 1,
+        "connected_pcb_port_count": 2
+      },
+      {
+        "connectivity_group": "connectivity_net24",
+        "source_port_count": 5,
+        "all_source_ports_in_one_copper_net": true,
+        "distinct_full_copper_nets": 1,
+        "connected_pcb_port_count": 5
+      },
+      {
+        "connectivity_group": "connectivity_net26",
+        "source_port_count": 2,
+        "all_source_ports_in_one_copper_net": true,
+        "distinct_full_copper_nets": 1,
+        "connected_pcb_port_count": 2
+      },
+      {
+        "connectivity_group": "connectivity_net29",
+        "source_port_count": 2,
+        "all_source_ports_in_one_copper_net": true,
+        "distinct_full_copper_nets": 1,
+        "connected_pcb_port_count": 2
+      },
+      {
+        "connectivity_group": "connectivity_net30",
+        "source_port_count": 6,
+        "all_source_ports_in_one_copper_net": true,
+        "distinct_full_copper_nets": 1,
+        "connected_pcb_port_count": 6
+      }
+    ],
+    "verification_method": "tscircuit internal render-phase checks in circuit-json plus circuit-json-to-connectivity-map getFullConnectivityMapFromCircuitJson (checks every net's source ports belong to one physical copper connectivity group). NOT KiCad ERC/DRC. No SPICE simulation run.",
+    "kicad_erc_or_drc_run": false,
+    "spice_simulation_run": false,
+    "gerber_pnp_rotation_warnings": "CLI gerbers export printed: 'cannot verify jlcpcb pick-and-place rotation (missing_supplier_pin1_location); PCB rotation 0 is unverified' for all 9 components."
+  },
+  "timings_ms": {
+    "executeWithFsMap_ms": 33.18,
+    "renderUntilSettled_ms": 651.85,
+    "programmatic_total_ms": 685.19
+  },
+  "cli_export_results": [
+    {
+      "command": "node node_modules/tscircuit/cli.mjs export verification\\labs\\circuit\\artifacts\\ne555.circuit.json -f schematic-svg -o site\\assets\\demos\\tscircuit-schematic.svg --disable-parts-engine",
+      "exit_code": 0,
+      "duration_ms": 2701.6,
+      "stdout_tail": [
+        "Exported to site\\assets\\demos\\tscircuit-schematic.svg!"
+      ],
+      "stderr_tail": [
+        ""
+      ],
+      "format": "schematic-svg",
+      "output_exists": true,
+      "output_path": "site\\assets\\demos\\tscircuit-schematic.svg"
+    },
+    {
+      "command": "node node_modules/tscircuit/cli.mjs export verification\\labs\\circuit\\artifacts\\ne555.circuit.json -f pcb-svg -o site\\assets\\demos\\tscircuit-pcb.svg --disable-parts-engine",
+      "exit_code": 0,
+      "duration_ms": 2663.72,
+      "stdout_tail": [
+        "Exported to site\\assets\\demos\\tscircuit-pcb.svg!"
+      ],
+      "stderr_tail": [
+        ""
+      ],
+      "format": "pcb-svg",
+      "output_exists": true,
+      "output_path": "site\\assets\\demos\\tscircuit-pcb.svg"
+    },
+    {
+      "command": "node node_modules/tscircuit/cli.mjs export verification\\labs\\circuit\\artifacts\\ne555.circuit.json -f readable-netlist -o site\\assets\\demos\\tscircuit-readable.netlist --disable-parts-engine",
+      "exit_code": 0,
+      "duration_ms": 2636.65,
+      "stdout_tail": [
+        "Exported to site\\assets\\demos\\tscircuit-readable.netlist!"
+      ],
+      "stderr_tail": [
+        ""
+      ],
+      "format": "readable-netlist",
+      "output_exists": true,
+      "output_path": "site\\assets\\demos\\tscircuit-readable.netlist"
+    },
+    {
+      "command": "node node_modules/tscircuit/cli.mjs export verification\\labs\\circuit\\artifacts\\ne555.circuit.json -f gerbers -o site\\assets\\demos\\tscircuit-gerbers.zip --disable-parts-engine",
+      "exit_code": 0,
+      "duration_ms": 2647.52,
+      "stdout_tail": [
+        "Exported to site\\assets\\demos\\tscircuit-gerbers.zip!"
+      ],
+      "stderr_tail": [
+        "J1: cannot verify jlcpcb pick-and-place rotation (missing_supplier_pin1_location); PCB rotation 0 is unverified.",
+        "U1: cannot verify jlcpcb pick-and-place rotation (missing_supplier_pin1_location); PCB rotation 0 is unverified.",
+        "R1: cannot verify jlcpcb pick-and-place rotation (missing_supplier_pin1_location); PCB rotation 0 is unverified.",
+        "R2: cannot verify jlcpcb pick-and-place rotation (missing_supplier_pin1_location); PCB rotation 0 is unverified.",
+        "C1: cannot verify jlcpcb pick-and-place rotation (missing_supplier_pin1_location); PCB rotation 0 is unverified.",
+        "C2: cannot verify jlcpcb pick-and-place rotation (missing_supplier_pin1_location); PCB rotation 0 is unverified.",
+        "C3: cannot verify jlcpcb pick-and-place rotation (missing_supplier_pin1_location); PCB rotation 0 is unverified.",
+        "R3: cannot verify jlcpcb pick-and-place rotation (missing_supplier_pin1_location); PCB rotation 0 is unverified.",
+        "D1: cannot verify jlcpcb pick-and-place rotation (missing_supplier_pin1_location); PCB rotation 0 is unverified."
+      ],
+      "format": "gerbers",
+      "output_exists": true,
+      "output_path": "site\\assets\\demos\\tscircuit-gerbers.zip"
+    },
+    {
+      "command": "node node_modules/tscircuit/cli.mjs export verification\\labs\\circuit\\artifacts\\ne555.circuit.json -f kicad_sch -o site\\assets\\demos\\tscircuit.kicad_sch --disable-parts-engine",
+      "exit_code": 0,
+      "duration_ms": 2663.62,
+      "stdout_tail": [
+        "Exported to site\\assets\\demos\\tscircuit.kicad_sch!"
+      ],
+      "stderr_tail": [
+        ""
+      ],
+      "format": "kicad_sch",
+      "output_exists": true,
+      "output_path": "site\\assets\\demos\\tscircuit.kicad_sch"
+    },
+    {
+      "command": "node node_modules/tscircuit/cli.mjs export verification\\labs\\circuit\\artifacts\\ne555.circuit.json -f kicad_pcb -o site\\assets\\demos\\tscircuit.kicad_pcb --disable-parts-engine",
+      "exit_code": 0,
+      "duration_ms": 2675.52,
+      "stdout_tail": [
+        "Exported to site\\assets\\demos\\tscircuit.kicad_pcb!"
+      ],
+      "stderr_tail": [
+        ""
+      ],
+      "format": "kicad_pcb",
+      "output_exists": true,
+      "output_path": "site\\assets\\demos\\tscircuit.kicad_pcb"
+    }
+  ],
+  "cli_build_tests": {
+    "direct_tsx_build": {
+      "command": "node node_modules/tscircuit/cli.mjs build ne555-blinker.tsx --disable-parts-engine",
+      "exit_code": 1,
+      "duration_ms": 3619.21,
+      "stdout_tail": [
+        "Building ne555-blinker.tsx...",
+        "Generating circuit JSON...",
+        "",
+        "Build complete",
+        "  Circuits  0 passed 1 failed",
+        "  Output    dist",
+        "",
+        "⚠ Build completed with errors"
+      ],
+      "stderr_tail": [
+        "    at defaultLoadSync (node:internal/modules/esm/load:161:16)",
+        "    at #loadAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:806:12)",
+        "    at #loadSync (node:internal/modules/esm/loader:838:53)",
+        "    at ModuleLoader.load (node:internal/modules/esm/loader:787:26)",
+        "    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:498:31)",
+        "    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)",
+        "    at afterResolve (node:internal/modules/esm/loader:611:52)",
+        "    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12) {",
+        "  code: 'ERR_UNKNOWN_FILE_EXTENSION'",
+        "}",
+        "Fatal error [circuit_generation_failed]: Unknown file extension \".tsx\" for verification\\labs\\circuit\\ne555-blinker.tsx",
+        "Build exiting with code 1: fatal circuit build errors occurred"
+      ],
+      "expected": "fails on Node v24 native ESM loader (.tsx extension unsupported)"
+    },
+    "transpile_tsx": {
+      "command": "node node_modules/tscircuit/cli.mjs transpile ne555-blinker.tsx",
+      "exit_code": 0,
+      "duration_ms": 4891.81,
+      "stdout_tail": [
+        "ESM bundle written to dist\\index.js",
+        "Building CommonJS bundle...",
+        "Writing CJS bundle to: verification\\labs\\circuit\\dist\\index.cjs",
+        "CommonJS bundle written to dist\\index.cjs",
+        "Generating type declarations...",
+        "Type declarations written to dist\\index.d.ts",
+        "Transpilation complete!",
+        "Transpile complete!"
+      ],
+      "stderr_tail": [
+        "[plugin typescript] ne555-blinker.tsx (112:3): @rollup/plugin-typescript TS2339: Property 'board' does not exist on type 'JSX.IntrinsicElements'.",
+        "[plugin typescript] ne555-blinker.tsx (2:3): @rollup/plugin-typescript TS2339: Property 'board' does not exist on type 'JSX.IntrinsicElements'.",
+        "[plugin typescript] ne555-blinker.tsx (3:5): @rollup/plugin-typescript TS2339: Property 'pinheader' does not exist on type 'JSX.IntrinsicElements'.",
+        "[plugin typescript] ne555-blinker.tsx (13:5): @rollup/plugin-typescript TS2339: Property 'chip' does not exist on type 'JSX.IntrinsicElements'.",
+        "[plugin typescript] ne555-blinker.tsx (51:5): @rollup/plugin-typescript TS2339: Property 'resistor' does not exist on type 'JSX.IntrinsicElements'.",
+        "[plugin typescript] ne555-blinker.tsx (60:5): @rollup/plugin-typescript TS2339: Property 'resistor' does not exist on type 'JSX.IntrinsicElements'.",
+        "[plugin typescript] ne555-blinker.tsx (69:5): @rollup/plugin-typescript TS2339: Property 'capacitor' does not exist on type 'JSX.IntrinsicElements'.",
+        "[plugin typescript] ne555-blinker.tsx (78:5): @rollup/plugin-typescript TS2339: Property 'capacitor' does not exist on type 'JSX.IntrinsicElements'.",
+        "[plugin typescript] ne555-blinker.tsx (87:5): @rollup/plugin-typescript TS2339: Property 'capacitor' does not exist on type 'JSX.IntrinsicElements'.",
+        "[plugin typescript] ne555-blinker.tsx (96:5): @rollup/plugin-typescript TS2339: Property 'resistor' does not exist on type 'JSX.IntrinsicElements'.",
+        "[plugin typescript] ne555-blinker.tsx (105:5): @rollup/plugin-typescript TS2339: Property 'led' does not exist on type 'JSX.IntrinsicElements'.",
+        "[plugin typescript] ne555-blinker.tsx (112:3): @rollup/plugin-typescript TS2339: Property 'board' does not exist on type 'JSX.IntrinsicElements'."
+      ]
+    },
+    "build_transpiled_cjs": {
+      "command": "node node_modules/tscircuit/cli.mjs build dist/index.cjs --disable-parts-engine",
+      "exit_code": 0,
+      "duration_ms": 3186.53,
+      "stdout_tail": [
+        "<led#110 name=\".D1\" /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace.",
+        "",
+        "Build complete",
+        "  Circuits  1 passed",
+        "  Output    dist",
+        "",
+        "✓ Done",
+        "Build exiting with code 0: build finished successfully"
+      ],
+      "stderr_tail": [
+        ""
+      ],
+      "expected": "passes"
+    },
+    "cli_built_circuit_json_stats": {
+      "file": "verification\\labs\\circuit\\dist\\dist\\index.cjs\\circuit.json",
+      "elements": 291,
+      "errors": 0,
+      "warnings": 3,
+      "pcb_trace_count": 17,
+      "pcb_via_count": 15
+    }
+  },
+  "output_files": [
+    {
+      "file_name": "tscircuit-schematic.svg",
+      "role": "Vector schematic rendering (editable vector SVG of schematic symbols, wires, net labels; generated by circuit-to-svg).",
+      "path": "site\\assets\\demos\\tscircuit-schematic.svg",
+      "bytes": 83888,
+      "sha256": "17e705dfde9d8cb9612043f01c0365954e8066b643ce271fcdb5322f7763f129"
+    },
+    {
+      "file_name": "tscircuit-pcb.svg",
+      "role": "Vector PCB layout rendering (pads, vias, copper traces on F.Cu/B.Cu, silkscreen, courtyards, board outline).",
+      "path": "site\\assets\\demos\\tscircuit-pcb.svg",
+      "bytes": 73532,
+      "sha256": "b8f499b1bbefb2379ba3f38f24f8bd46cf95c4153bc4c57182c4e06094affa7a"
+    },
+    {
+      "file_name": "tscircuit-circuit.json",
+      "role": "tscircuit canonical Circuit JSON netlist + layout data model (round-trippable through tscircuit exporters).",
+      "path": "site\\assets\\demos\\tscircuit-circuit.json",
+      "bytes": 147973,
+      "sha256": "6ccffcea86ff1eb58b8e94d92348401dd0408c5c0c24c2103ccb6e7c0f13d198"
+    },
+    {
+      "file_name": "tscircuit-circuit.tsx",
+      "role": "Human-editable TypeScript/JSX tscircuit circuit source.",
+      "path": "site\\assets\\demos\\tscircuit-circuit.tsx",
+      "bytes": 2548,
+      "sha256": "99ae643e48940f5d0148ef88162d6ef9ffc7eb255d8f8de6863e3ea4aadd7b25"
+    },
+    {
+      "file_name": "tscircuit-readable.netlist",
+      "role": "Human-readable netlist exported by tscircuit CLI from Circuit JSON.",
+      "path": "site\\assets\\demos\\tscircuit-readable.netlist",
+      "bytes": 1669,
+      "sha256": "0f4d1f2f171a89f49d3f064020c6e2a4c60dc1fddea7909d525aa6cf85cde35a"
+    },
+    {
+      "file_name": "tscircuit-gerbers.zip",
+      "role": "Fabrication package ZIP: RS-274X Gerbers (.gbr), Excellon drill (.drl), bom.csv, pick_and_place.csv. Rotation orientation unverified for JLCPCB (see caveats).",
+      "path": "site\\assets\\demos\\tscircuit-gerbers.zip",
+      "bytes": 42664,
+      "sha256": "b706eff248b9c03bc29f68a30428f3cec15a0c43a2b10aa981c345bd2621e3fb"
+    },
+    {
+      "file_name": "tscircuit.kicad_sch",
+      "role": "KiCad-format schematic file exported by tscircuit's kicad exporter from Circuit JSON (NOT generated or validated by KiCad itself).",
+      "path": "site\\assets\\demos\\tscircuit.kicad_sch",
+      "bytes": 67350,
+      "sha256": "e511139efb310ec3546f7d3148767930a43c22b79d93b9e5af9705484837942f"
+    },
+    {
+      "file_name": "tscircuit.kicad_pcb",
+      "role": "KiCad-format PCB file exported by tscircuit's kicad exporter from Circuit JSON (KiCad DRC/ERC NOT run).",
+      "path": "site\\assets\\demos\\tscircuit.kicad_pcb",
+      "bytes": 53471,
+      "sha256": "be41c2fa3693bf204fc1343e2b8df3c39268b16a6fd248a971746cb070b784b2"
+    }
+  ],
+  "verification_png_renders_in_lab": [
+    {
+      "svg_path": "site\\assets\\demos\\tscircuit-schematic.svg",
+      "png_path": "verification\\labs\\circuit\\verification-renders\\tscircuit-schematic.png",
+      "svg_bytes": 83888,
+      "svg_path_elements": 71,
+      "svg_text_elements": 49,
+      "svg_rect_elements": 27,
+      "svg_circle_elements": 32,
+      "has_svg_root": true,
+      "mentions_components": {
+        "U1": true,
+        "R1": true,
+        "NE555": true
+      },
+      "png_bytes": 45296
+    },
+    {
+      "svg_path": "site\\assets\\demos\\tscircuit-pcb.svg",
+      "png_path": "verification\\labs\\circuit\\verification-renders\\tscircuit-pcb.png",
+      "svg_bytes": 73532,
+      "svg_path_elements": 118,
+      "svg_text_elements": 11,
+      "svg_rect_elements": 25,
+      "svg_circle_elements": 33,
+      "has_svg_root": true,
+      "mentions_components": {
+        "U1": true,
+        "R1": true,
+        "NE555": false
+      },
+      "png_bytes": 71802
+    }
+  ],
+  "notes": "kicad_sch/kicad_pcb were generated from Circuit JSON via tscircuit's exporter and only file-existence/non-emptiness and netlist/gerber consistency were checked here; KiCad itself was not launched. tscircuit-schematic.svg and tscircuit-pcb.svg are vector drawings (not netlist-editable like Circuit JSON), while circuit.json/.tsx/.kicad_sch/.kicad_pcb/Gerber/Drill/netlist are engineering/fab formats."
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让 DSH 学会线描 · 本地离线实测对比</title>
+<style>
+  body { margin: 0; padding: 28px; font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f6f7fb; color: #1c2331; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p.sub { color: #5a6475; margin: 0 0 22px; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
+  figure { margin: 0; background: #fff; border: 1px solid #dde2ec; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(20,30,50,.05); }
+  figure img { display: block; width: 100%; height: auto; background: #fff; }
+  figcaption { padding: 12px 14px; font-size: 13px; line-height: 1.55; border-top: 1px solid #eef1f6; }
+  code { background: #eef1f8; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  a { color: #4852ba; }
+</style>
+</head>
+<body>
+<h1>线描三条路线 · 本地离线实测对比</h1>
+<p class="sub">原图与线稿并列对比（全程本地离线运行，未调用任何云端生图 API）：Pillow/NumPy 铅笔素描与 DoG 线稿、Marching Squares 矢量轮廓、vtracer 样条矢量 MCP 与 penpath 一笔画/笔绘机线稿。</p>
+<div class="grid">
+  <figure><img src="lineart-compare-board.png" alt="原图、铅笔素描、DoG 线稿与矢量预览四宫格对比"><figcaption><strong>四宫格总览</strong>：左上原图；右上铅笔素描（pencil-lineart Skill）；左下 DoG 线稿；右下自研矢量轮廓 SVG 浏览器渲染效果。本地离线实测生成（Pillow / NumPy、Marching Squares、vtracer 0.6.15、penpath、vpype 1.15.0），未调用云端付费 API。</figcaption></figure>
+  <figure><img src="lineart-sketch-demo.png" alt="铅笔素描线稿"><figcaption><strong>铅笔素描 PNG</strong>（<code>lineart-sketch-demo.png</code>）：色彩减淡 + 柔和石墨明暗 + 纸纹颗粒，零模型下载。</figcaption></figure>
+  <figure><img src="lineart-clean-lineart.png" alt="DoG 干净线稿"><figcaption><strong>DoG 线稿 PNG</strong>（<code>lineart-clean-lineart.png</code>）：结构线条清晰，适合白描参考与进一步追踪。</figcaption></figure>
+  <figure><img src="lineart-svg-demo.svg" alt="矢量线描 SVG"><figcaption><strong>矢量线描 SVG</strong>（<a href="lineart-svg-demo.svg">lineart-svg-demo.svg</a>）：纯 NumPy Marching Squares + Douglas–Peucker 闭合轮廓（fill-rule=evenodd），23 KB，可无损缩放。</figcaption></figure>
+  <figure><img src="lineart-image2svg-demo.svg" alt="image2svg-mcp 矢量线稿"><figcaption><strong>image2svg-mcp（vtracer）样条矢量 SVG</strong>（<a href="lineart-image2svg-demo.svg">lineart-image2svg-demo.svg</a>）：通过真实 MCP stdio 调用 <code>convert_image_to_svg(colormode=binary)</code> 生成（需锁 <code>vtracer==0.6.15</code>）。注意为墨块外轮廓而非笔绘中心线。</figcaption></figure>
+  <figure><img src="lineart-oneline-preview.png" alt="TSP 一笔画线稿"><figcaption><strong>一笔画 TSP 单线（penpath 模拟绘制预览）</strong>（<a href="lineart-oneline-preview.png">原图尺寸 PNG</a>）：整张图仅由 1 条连续笔触构成（Lloyd 松弛 + 2-opt 路径优化），面向笔绘机。同目录下可直接打开对应矢量 SVG 源文件查看。</figcaption></figure>
+  <figure><img src="lineart-penpath-preview.png" alt="edge_sketch 笔绘机线稿"><figcaption><strong>edge_sketch 手绘短线笔触（penpath 模拟绘制预览）</strong>：810 段短笔触沿边缘生长，模拟真实 0.4mm 针管笔落笔效果。</figcaption></figure>
+  <figure><img src="lineart-svg-illustration.svg" alt="line-illustrations 线条插画"><figcaption><strong>line-illustrations Skill 等距线条插画 SVG</strong>（<a href="lineart-svg-illustration.svg">lineart-svg-illustration.svg</a>）：按 Skill 规范用 JSON parts 描述数位板与触控笔，经官方渲染器生成纯线条 SVG（无填充、单色描边）。</figcaption></figure>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "title_zh": "Blender 5.2.2 等轴创作者工作台微缩场景（由 MCP 工具链生成）",
+  "alt_text_zh": "暖象牙白展示台上的等轴微缩创作者工作台：复古双卷轴电影摄影机与场记板、悬浮香槟金画框内的彩色几何抽象平面、带金色铜色走线和芯片的绿色 PCB 板，由靛蓝与琥珀色电缆连接。",
+  "showcase_png": "blender-3d-render.png",
+  "showcase_png_size_bytes": 933514,
+  "showcase_png_sha256": "3dc024725ffdfcf4b14d78a49f79d662b82983200ad09175d3a629f521fc9190",
+  "width": 1280,
+  "height": 720,
+  "image_generation_provenance": "mcp_tool_call",
+  "is_direct_bpy_fallback": false,
+  "provenance_detail": {
+    "method": "MCP client (Python `mcp` 2.4.1 ClientSession over stdio) -> `uvx mcp-for-blender==2.7.0` -> TCP 127.0.0.1:19876 -> official addon.py (v2.11, protocol 23) in GUI Blender 5.2.2 LTS (`--factory-startup`, isolated user dirs).",
+    "mcp_tools_used": [
+      "get_addon_status",
+      "get_scene_info",
+      "execute_blender_code",
+      "look"
+    ],
+    "mcp_execute_blender_code_wall_seconds": 7.353,
+    "cycles_render_seconds_in_blender": 6.932,
+    "look_verification_seconds": 2.021
+  },
+  "upstream": {
+    "canonical_url": "https://github.com/ahujasid/mcp-for-blender",
+    "pinned_commit": "ed60f22a78d1a30e57178622092dcb6bda0fa9e6",
+    "pypi_package": "mcp-for-blender",
+    "pypi_version": "2.7.0",
+    "pypi_wheel_sha256": "be4f62f6ac6a513e88a431b00662cb808f570f23545edb03bd5342185270236c",
+    "license": "GPL-3.0-or-later",
+    "unofficial_community_project": true
+  },
+  "renderer": {
+    "blender_version": "5.2.2 LTS",
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 64,
+    "denoiser": "OPENIMAGEDENOISE",
+    "color_management": "AgX / AgX - Punchy (exposure +0.35)",
+    "external_models_or_textures": "none — 100% procedural bpy/bmesh geometry, Principled BSDF materials, curve bevel cables, built-in font text, area lights",
+    "paid_or_cloud_apis_used": false
+  },
+  "scene_summary": {
+    "engine": "CYCLES",
+    "samples": 64,
+    "resolution": [
+      1280,
+      720
+    ],
+    "ortho_scale": 20.6187,
+    "object_count": 461,
+    "material_count": 32,
+    "build_seconds": 0.362,
+    "render_seconds": 6.932,
+    "total_seconds": 7.293,
+    "blend_size_bytes": 421668,
+    "render_path": "verification\\labs\\blender\\output\\mcp_render_1280x720.png",
+    "render_size_bytes": 933514,
+    "min_pair_cable_distance": 0.2102
+  },
+  "blend_file_in_lab": {
+    "path": "verification\\labs\\blender\\output\\mcp_creator_workstation.blend",
+    "size_bytes": 421668,
+    "sha256": "e5d8b9d034cb6e318f96836bd4ce3362e73bea4720afb5dc6fb8162af64d78d5"
+  },
+  "security_risk": "high",
+  "security_note_zh": "本目录项工具 `execute_blender_code` 默认执行任意 Python，socket 桥默认无鉴权；只绑 127.0.0.1、开启 `DISABLE_TELEMETRY=true` 与按需的 `BLENDER_MCP_SAFE_MODE=1`，保留人工审批且不用时关闭。",
+  "tested_at": "2026-12-25"
+}

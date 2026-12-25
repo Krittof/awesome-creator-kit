@@ -1,0 +1,92 @@
+COMPONENTS:
+ - J1: J1, source_component
+ - U1: NE555, soic8
+ - R1: 100kΩ res0603 resistor
+ - R2: 10kΩ res0603 resistor
+ - C1: 10uF cap0805_nonpolarized capacitor
+ - C2: 10nF cap0603_nonpolarized capacitor
+ - C3: 100nF cap0603_nonpolarized capacitor
+ - R3: 330Ω res0603 resistor
+ - D1: D1, source_component
+
+NET: DISCH
+  - R2 pin1
+  - R1 pin2
+  - U1 DISCH
+
+NET: TRIG
+  - C1 pin1 (+)
+  - R2 pin2
+  - U1 THRES
+  - U1 TRIG
+
+NET: CONT
+  - C2 pin1 (+)
+  - U1 CONT
+
+NET: VCC
+  - C3 pin1 (+)
+  - R1 pin1
+  - U1 VCC
+  - U1 RESET
+  - J1 pin1
+
+NET: OUT
+  - R3 pin1
+  - U1 OUT
+
+NET: LED_A
+  - D1 pin1 (+)
+  - R3 pin2
+
+NET: GND
+  - D1 pin2 (-)
+  - C3 pin2 (-)
+  - C2 pin2 (-)
+  - C1 pin2 (-)
+  - U1 GND
+  - J1 pin2
+
+
+COMPONENT_PINS:
+J1
+- pin1: NETS(VCC)
+- pin2: NETS(GND)
+
+U1 (NE555)
+- pin1(GND): NETS(GND)
+- pin2(TRIG): NETS(TRIG)
+- pin3(OUT): NETS(OUT)
+- pin4(RESET): NETS(VCC)
+- pin5(CONT): NETS(CONT)
+- pin6(THRES): NETS(TRIG)
+- pin7(DISCH): NETS(DISCH)
+- pin8(VCC): NETS(VCC)
+
+R1 (100kΩ res0603)
+- pin1(anode, pos, left): NETS(VCC)
+- pin2(cathode, neg, right): NETS(DISCH)
+
+R2 (10kΩ res0603)
+- pin1(anode, pos, left): NETS(DISCH)
+- pin2(cathode, neg, right): NETS(TRIG)
+
+C1 (10uF cap0805_nonpolarized)
+- pin1(pos, anode, left): NETS(TRIG)
+- pin2(neg, cathode, right): NETS(GND)
+
+C2 (10nF cap0603_nonpolarized)
+- pin1(pos, anode, left): NETS(CONT)
+- pin2(neg, cathode, right): NETS(GND)
+
+C3 (100nF cap0603_nonpolarized)
+- pin1(pos, anode, left): NETS(VCC)
+- pin2(neg, cathode, right): NETS(GND)
+
+R3 (330Ω res0603)
+- pin1(anode, pos, left): NETS(OUT)
+- pin2(cathode, neg, right): NETS(LED_A)
+
+D1
+- pin1(anode, pos, left): NETS(LED_A)
+- pin2(cathode, neg, right): NETS(GND)
