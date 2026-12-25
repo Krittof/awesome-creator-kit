@@ -382,7 +382,7 @@ MakerKit 站点全部静态资源在 **`site/` 目录**（无后端 API，数据
 - **Qoder Cloud Agents**（官方文档核实）：全托管云容器沙箱运行 Agent，核心概念 `Agent` / `Environment`（新账号需先 `POST /api/v1/cloud/environments` 自建环境，无预置默认环境）/ `Session` / `Event`（SSE 或轮询）；API 在 `https://api.qoder.com/api/v1/cloud/...`，用 Bearer PAT 或服务账号换取的短期 SAT 认证，每个 Session 沙箱隔离、环境销毁数据清除。官方对定时巡检的说明是**“结合调度系统，周期性运行 Agent 完成巡检/报告”**（外部 cron/Actions 触发 API）。适合不想维护本地沙箱时做**只读调查与 PR 生成**；沙箱隔离不等于权限隔离，仍须只给只读 Token，且不为它开放 VPS 公网 SSH。
 - **QoderWake**：数字员工（Waker）支持自主工作按定时/事件/API 触发、WakerFlow 人工确认节点与 IM 接入。官方文档建议“对话验证 → 流程固化 → 自动触发”，生产变更/删除/付款保留人工确认。用 IM 交互时，用户权限必须在 WakerFlow/后端校验，不能靠提示词判断说话人身份。若用云电脑运行 Waker，官网价格页列有云电脑月费项（约 $15/台/月，常有活动价，以官网实时价格为准）。适合固化已验证的周报/质量巡检岗位，不适合未经验证直接放权管生产。
 - **现有 MCP 资产与 MakerKit 安全哲学**：
-  - 记忆类 MCP（如当前环境中的 `llm_memory`）适合存**脱敏后的 Runbook 索引、复盘结论与架构角色说明**，便于巡检 Agent 检索历史经验；但**绝不往共享记忆里写密码、Token、私钥、真实 IP 或完整连接串**，也不把记忆写入工具当运维动作执行。
+  - 记忆类 MCP（如自建的 Runbook 经验记忆库 MCP）适合存**脱敏后的 Runbook 索引、复盘结论与架构角色说明**，便于巡检 Agent 检索历史经验；但**绝不往共享记忆里写密码、Token、私钥、真实 IP 或完整连接串**，也不把记忆写入工具当运维动作执行。
   - 复用 MakerKit 安装器的安全原则到运维侧：默认 dry-run/plan、固定版本/SHA/digest、最小工具白名单（不迷信提示词里的权限声明）、CI 复用 `build_catalog.py` 的隐私路径与密钥占位符检查作为部署门禁。
 
 ---
@@ -392,7 +392,7 @@ MakerKit 站点全部静态资源在 **`site/` 目录**（无后端 API，数据
 1. **AI 不替代容灾与物理冗余**：单台 VPS 无异地备份时，再好的 AI 也救不回硬盘损毁。可用性下限来自 Git 可重建、备份可恢复、监控在异机。AI 降低的是排障时间与人力消耗（MTTR），不是凭空消灭故障。
 2. **自托管免费许可 ≠ 零成本**：仍需 VPS 内存、磁盘、备份空间与你的维护时间；商业 SaaS 省心 ≠ 账单便宜可控，接入第一件事永远是设预算硬上限和提前告警。
 3. **数据隐私**：发送日志到外部模型 API 前先做字段级脱敏；含真实用户数据或敏感业务内容的日志优先本地/合规区域模型处理。
-4. **JSON 工具摘要**：同批整理好的 10 个核实工具摘要位于项目 `research/expansion/ai-ops-tools.json`（字段 `name`、`url`、`categoryFocus`、`summary`、`stars`、`license`、`openSource`、`role`、`caveats`），其中 `n8n` 明确标注 `openSource: false`（fair-code 非 OSI 开源），其余开源工具也在 `caveats` 中写明了商业平台边界。
+4. **JSON 工具摘要**：同批整理好的核实工具摘要已汇总在本仓库 README 的「延伸工具箱：AI 自动化运维与托管」一节（字段 `name`、`url`、`categoryFocus`、`summary`、`stars`、`license`、`openSource`、`role`、`caveats`），其中 `n8n` 明确标注 `openSource: false`（fair-code 非 OSI 开源），其余开源工具也在 `caveats` 中写明了商业平台边界。
 
 **核心参考链接（公开来源）**
 
