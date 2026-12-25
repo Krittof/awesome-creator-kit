@@ -25,7 +25,7 @@
         "workbuddy": "unsupported"
       },
       "verificationLevel": "L2",
-      "verificationSummary": "已验证 Krittof/dsh-image-gen 提交 SHA、Apache-2.0 许可与 388 文件静态安全扫描（0 IoC）；隔离构建与 124 个测试文件（1772 passed, 4 skipped）全通过；在隔离 --profile web 沙箱中通过 dsh 0.2.2-rc.5 完成插件安装与 --dump-config 配置注入验证。未调用付费云端生图或 ComfyUI 实际出图。",
+      "verificationSummary": "已验证 packages/image/dsh-image-gen 提交 SHA、Apache-2.0 许可与 388 文件静态安全扫描（0 IoC）；隔离构建与 124 个测试文件（1772 passed, 4 skipped）全通过；在隔离 --profile web 沙箱中通过 dsh 0.2.2-rc.5 完成插件安装与 --dump-config 配置注入验证。未调用付费云端生图或 ComfyUI 实际出图。",
       "license": "Apache-2.0",
       "upstream": "https://github.com/shanliuling/dsh-image-gen",
       "originalPinnedCommit": "3d734c39a3e88a3715551d6278a3b5c562ba7a09",
@@ -66,7 +66,7 @@
         "workbuddy": "config"
       },
       "verificationLevel": "L2",
-      "verificationSummary": "已核验 Krittof/mcp-image 提交 SHA 与 MIT 许可，静态安全扫描无高危项；隔离 pnpm 冻结构建与锁定包 npx -y mcp-image@0.21.0 均通过 MCP 2025-11-25 stdio 握手并暴露 1 个工具（generate_image）；vitest 离线单测 401/408 通过（6 项 Windows 路径断言差异）。未调用付费云端生图接口。",
+      "verificationSummary": "已核验 packages/image/mcp-image 提交 SHA 与 MIT 许可，静态安全扫描无高危项；隔离 pnpm 冻结构建与锁定包 npx -y mcp-image@0.21.0 均通过 MCP 2025-11-25 stdio 握手并暴露 1 个工具（generate_image）；vitest 离线单测 401/408 通过（6 项 Windows 路径断言差异）。未调用付费云端生图接口。",
       "license": "MIT",
       "upstream": "https://github.com/shinpr/mcp-image",
       "originalPinnedCommit": "d42edd0ff86192fd5d0706f6472439d081b1d7cb",
@@ -96,7 +96,7 @@
         "workbuddy": "config"
       },
       "verificationLevel": "L2",
-      "verificationSummary": "已核验 Krittof/nanobanana-mcp-server 提交 SHA 与 MIT 许可，静态安全扫描无恶意 IoC；隔离 venv 与锁定 uvx ==0.7.1 均通过 MCP 2025-11-25 stdio 握手并暴露 7 个工具，源码确认 list_models(refresh=false) 纯本地不联网且与 list_images 均离线调用成功；pytest 离线测试 1541/1688 通过（98 项为 Windows POSIX API 差异）。",
+      "verificationSummary": "已核验 packages/image/nanobanana-mcp-server 提交 SHA 与 MIT 许可，静态安全扫描无恶意 IoC；隔离 venv 与锁定 uvx ==0.7.1 均通过 MCP 2025-11-25 stdio 握手并暴露 7 个工具，源码确认 list_models(refresh=false) 纯本地不联网且与 list_images 均离线调用成功；pytest 离线测试 1541/1688 通过（98 项为 Windows POSIX API 差异）。",
       "license": "MIT",
       "upstream": "https://github.com/zhongweili/nanobanana-mcp-server",
       "originalPinnedCommit": "d75e3046dde58362fc33328036de806246f0aaed",
@@ -126,7 +126,7 @@
         "workbuddy": "config"
       },
       "verificationLevel": "L2",
-      "verificationSummary": "已核验 Krittof/Seedream_MCP 提交 SHA 与 MIT 许可，静态安全扫描无恶意 IoC；Fork 隔离 venv（5.0.0-alpha.2）与 PyPI 锁定稳定版 uvx ==4.2.0 均通过 MCP 2025-11-25 stdio 握手并暴露 6 个中文工具，离线调用 get_model_info 成功返回能力快照；pytest 离线测试 4068/4184 通过（64 项为 Windows Web 流式文件与换行契约差异）。",
+      "verificationSummary": "已核验 packages/image/seedream-mcp 提交 SHA 与 MIT 许可，静态安全扫描无恶意 IoC；Fork 隔离 venv（5.0.0-alpha.2）与 PyPI 锁定稳定版 uvx ==4.2.0 均通过 MCP 2025-11-25 stdio 握手并暴露 6 个中文工具，离线调用 get_model_info 成功返回能力快照；pytest 离线测试 4068/4184 通过（64 项为 Windows Web 流式文件与换行契约差异）。",
       "license": "MIT",
       "upstream": "https://github.com/tengmmvp/Seedream_MCP",
       "originalPinnedCommit": "fb03e18849beacde0a558ec3d0c0b9bc141e2aa1",
@@ -137,7 +137,7 @@
     {
       "id": "tscircuit-skill",
       "name": "tscircuit + 官方 Skill（TypeScript 电路即代码）",
-      "directory": "packages/circuit/tscircuit-skill",
+      "directory": "packages/circuit/tscircuit",
       "category": "circuit",
       "categoryLabel": "专业电路",
       "kind": "skill",
@@ -156,7 +156,7 @@
         "workbuddy": "config"
       },
       "verificationLevel": "L3",
-      "verificationSummary": "合并核验 Krittof/tscircuit-skill（MIT，commit a3e7a6aa...）技能落盘与 tscircuit 生态实跑：纯离线零外网产出 NE555 闪灯电路原理图 SVG、PCB SVG、组合预览图、Gerber ZIP、BOM/坐标 CSV、可读网表及 .kicad_sch/.kicad_pcb，9 元件 7 网络全部铜连通（17 铜线 15 过孔）。局限：本机未装 KiCad，未做 KiCad ERC/DRC 与 CAM 复检。",
+      "verificationSummary": "合并核验 packages/circuit/tscircuit-skill（MIT，commit a3e7a6aa...）技能落盘与 tscircuit 生态实跑：纯离线零外网产出 NE555 闪灯电路原理图 SVG、PCB SVG、组合预览图、Gerber ZIP、BOM/坐标 CSV、可读网表及 .kicad_sch/.kicad_pcb，9 元件 7 网络全部铜连通（17 铜线 15 过孔）。局限：本机未装 KiCad，未做 KiCad ERC/DRC 与 CAM 复检。",
       "license": "MIT",
       "upstream": "https://github.com/tscircuit/skill",
       "originalPinnedCommit": "a3e7a6aa89c3521c1ac1fd0f32230f03e4bba95b",
@@ -186,7 +186,7 @@
         "workbuddy": "config"
       },
       "verificationLevel": "L2",
-      "verificationSummary": "已核验 Krittof/KiCAD-MCP-Server stable 分支（v2.10.0，069e08bf）SHA 与 MIT 许可；隔离 npm ci --ignore-scripts、tsc 构建与 210/210 TS 单测全部通过；在无 KiCad 环境下完成 MCP 2025-11-25 握手（readonly 90 工具、默认 260 工具、toolboxes=core 37 工具）且 list_tool_categories / list_toolboxes 均成功返回。由于本机未安装 KiCad 桌面端，pcbnew / IPC / ERC / DRC / Gerber 实板操作未执行。",
+      "verificationSummary": "已核验 packages/circuit/kicad-mcp-server stable 分支（v2.10.0，069e08bf）SHA 与 MIT 许可；隔离 npm ci --ignore-scripts、tsc 构建与 210/210 TS 单测全部通过；在无 KiCad 环境下完成 MCP 2025-11-25 握手（readonly 90 工具、默认 260 工具、toolboxes=core 37 工具）且 list_tool_categories / list_toolboxes 均成功返回。由于本机未安装 KiCad 桌面端，pcbnew / IPC / ERC / DRC / Gerber 实板操作未执行。",
       "license": "MIT",
       "upstream": "https://github.com/mixelpixx/KiCAD-MCP-Server",
       "originalPinnedCommit": "069e08bf48f44dc8ff648841eb76273d059b7e5d",
@@ -276,7 +276,7 @@
         "workbuddy": "config"
       },
       "verificationLevel": "L3",
-      "verificationSummary": "Skill 规范 + 几何校验脚本 + 本地 SVG 渲染，非扩散模型生图。已核验 Krittof/diagram-design 提交 SHA 与 MIT 许可；按 SKILL.md 规则构建离线中文架构图 离线 SVG 架构图与渲染 PNG 样本，通过 python -B -I verify_geometry.py（0 findings）与 self_check.py --offline（OK），并用本机 Chrome 渲染 离线 SVG 架构图与渲染 PNG 样本 完成人工视觉复核。",
+      "verificationSummary": "Skill 规范 + 几何校验脚本 + 本地 SVG 渲染，非扩散模型生图。已核验 packages/general/diagram-design 提交 SHA 与 MIT 许可；按 SKILL.md 规则构建离线中文架构图 离线 SVG 架构图与渲染 PNG 样本，通过 python -B -I verify_geometry.py（0 findings）与 self_check.py --offline（OK），并用本机 Chrome 渲染 离线 SVG 架构图与渲染 PNG 样本 完成人工视觉复核。",
       "license": "MIT",
       "upstream": "https://github.com/cathrynlavery/diagram-design",
       "originalPinnedCommit": "aadb0331b392a43329d6bae45f5976e22a519a24",

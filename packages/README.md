@@ -22,7 +22,7 @@
 
 | 目录（点入浏览源码） | 项目名 | 形态 | 三端支持（DSH/Qoder/WB） | 验证 | 许可证 | 原始锁定 Commit |
 |---|---|---|---|---|---|---|
-| [`packages/circuit/tscircuit-skill`](circuit/tscircuit-skill/) | tscircuit + 官方 Skill（TypeScript 电路即代码） | Skill | 可配 · 可配 · 可配 | `L3` | MIT | `a3e7a6aa89c3` |
+| [`packages/circuit/tscircuit`](circuit/tscircuit/) | tscircuit + 官方 Skill（TypeScript 电路即代码） | Skill | 可配 · 可配 · 可配 | `L3` | MIT | `a3e7a6aa89c3` |
 | [`packages/circuit/kicad-mcp-server`](circuit/kicad-mcp-server/) | KiCAD-MCP-Server（stable 稳定快照 · 开源 KiCad MCP） | MCP | 可配 · 可配 · 可配 | `L2` | MIT | `069e08bf48f4` |
 | [`packages/circuit/kicad-happy`](circuit/kicad-happy/) | kicad-happy（KiCad 审稿 / SPICE / EMC / 查料技能包） | Skill | 可配 · 可配 · 可配 | `L2` | MIT | `84dd153ff6bb` |
 | [`packages/circuit/easyeda-agent`](circuit/easyeda-agent/) | easyeda-agent（嘉立创 EDA 专业版开源自动化） | MCP | 适配 · 适配 · 适配 | `L2` | MIT（含 extension/src/beautif… | `add9e801a335` |

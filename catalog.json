@@ -608,7 +608,7 @@
       ],
       "links": {
         "upstream": "https://github.com/shanliuling/dsh-image-gen",
-        "fork": "https://github.com/Krittof/dsh-image-gen"
+        "fork": "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/dsh-image-gen"
       },
       "repoMeta": {
         "stars": 2224,
@@ -625,7 +625,7 @@
           "command": "dsh plugin --profile web add dsh-image-gen@0.14.3",
           "commands": [
             "dsh plugin --profile web add dsh-image-gen@0.14.3",
-            "dsh plugin --profile web add git+https://github.com/Krittof/dsh-image-gen.git#3d734c39a3e88a3715551d6278a3b5c562ba7a09"
+            "dsh plugin --profile web add git+https://github.com/shanliuling/dsh-image-gen.git#3d734c39a3e88a3715551d6278a3b5c562ba7a09"
           ],
           "targetPath": "~/.dsh/profiles/web/cordis.patch.yml",
           "configLabel": "cordis.patch.yml（由 dsh plugin add 自动合入）",
@@ -635,7 +635,7 @@
             "执行 dsh plugin --profile web add dsh-image-gen@0.14.3 安装锁定版本（或从镜像仓库指定提交安装）。",
             "重启 DSH 后进入「插件 → 已安装 → dsh-image-gen」，配置对应 Provider 的 BYOK API Key 或本地 ComfyUI 地址并测试连接。"
           ],
-          "docUrl": "https://github.com/Krittof/dsh-image-gen"
+          "docUrl": "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/dsh-image-gen"
         },
         "qoder": {
           "level": "unsupported",
@@ -683,7 +683,7 @@
         "realArtifact": false,
         "forkVerified": true,
         "pinnedCommit": "3d734c39a3e88a3715551d6278a3b5c562ba7a09",
-        "summary": "已验证 Krittof/dsh-image-gen 提交 SHA、Apache-2.0 许可与 388 文件静态安全扫描（0 IoC）；隔离构建与 124 个测试文件（1772 passed, 4 skipped）全通过；在隔离 --profile web 沙箱中通过 dsh 0.2.2-rc.5 完成插件安装与 --dump-config 配置注入验证。未调用付费云端生图或 ComfyUI 实际出图。",
+        "summary": "已验证 packages/image/dsh-image-gen 提交 SHA、Apache-2.0 许可与 388 文件静态安全扫描（0 IoC）；隔离构建与 124 个测试文件（1772 passed, 4 skipped）全通过；在隔离 --profile web 沙箱中通过 dsh 0.2.2-rc.5 完成插件安装与 --dump-config 配置注入验证。未调用付费云端生图或 ComfyUI 实际出图。",
         "checks": [
           {
             "label": "Fork 镜像与提交 SHA 校验",
@@ -721,7 +721,7 @@
       },
       "sources": [
         "https://github.com/shanliuling/dsh-image-gen",
-        "https://github.com/Krittof/dsh-image-gen",
+        "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/dsh-image-gen",
         "https://www.npmjs.com/package/dsh-image-gen"
       ]
     },
@@ -754,7 +754,7 @@
       ],
       "links": {
         "upstream": "https://github.com/shinpr/mcp-image",
-        "fork": "https://github.com/Krittof/mcp-image"
+        "fork": "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/mcp-image"
       },
       "repoMeta": {
         "stars": 215,
@@ -877,7 +877,7 @@
         "realArtifact": false,
         "forkVerified": true,
         "pinnedCommit": "d42edd0ff86192fd5d0706f6472439d081b1d7cb",
-        "summary": "已核验 Krittof/mcp-image 提交 SHA 与 MIT 许可，静态安全扫描无高危项；隔离 pnpm 冻结构建与锁定包 npx -y mcp-image@0.21.0 均通过 MCP 2025-11-25 stdio 握手并暴露 1 个工具（generate_image）；vitest 离线单测 401/408 通过（6 项 Windows 路径断言差异）。未调用付费云端生图接口。",
+        "summary": "已核验 packages/image/mcp-image 提交 SHA 与 MIT 许可，静态安全扫描无高危项；隔离 pnpm 冻结构建与锁定包 npx -y mcp-image@0.21.0 均通过 MCP 2025-11-25 stdio 握手并暴露 1 个工具（generate_image）；vitest 离线单测 401/408 通过（6 项 Windows 路径断言差异）。未调用付费云端生图接口。",
         "checks": [
           {
             "label": "Fork 镜像与提交 SHA 校验",
@@ -914,7 +914,7 @@
       },
       "sources": [
         "https://github.com/shinpr/mcp-image",
-        "https://github.com/Krittof/mcp-image",
+        "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/mcp-image",
         "https://www.npmjs.com/package/mcp-image"
       ]
     },
@@ -947,7 +947,7 @@
       ],
       "links": {
         "upstream": "https://github.com/zhongweili/nanobanana-mcp-server",
-        "fork": "https://github.com/Krittof/nanobanana-mcp-server"
+        "fork": "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/nanobanana-mcp-server"
       },
       "repoMeta": {
         "stars": 420,
@@ -1076,7 +1076,7 @@
         "realArtifact": false,
         "forkVerified": true,
         "pinnedCommit": "d75e3046dde58362fc33328036de806246f0aaed",
-        "summary": "已核验 Krittof/nanobanana-mcp-server 提交 SHA 与 MIT 许可，静态安全扫描无恶意 IoC；隔离 venv 与锁定 uvx ==0.7.1 均通过 MCP 2025-11-25 stdio 握手并暴露 7 个工具，源码确认 list_models(refresh=false) 纯本地不联网且与 list_images 均离线调用成功；pytest 离线测试 1541/1688 通过（98 项为 Windows POSIX API 差异）。",
+        "summary": "已核验 packages/image/nanobanana-mcp-server 提交 SHA 与 MIT 许可，静态安全扫描无恶意 IoC；隔离 venv 与锁定 uvx ==0.7.1 均通过 MCP 2025-11-25 stdio 握手并暴露 7 个工具，源码确认 list_models(refresh=false) 纯本地不联网且与 list_images 均离线调用成功；pytest 离线测试 1541/1688 通过（98 项为 Windows POSIX API 差异）。",
         "checks": [
           {
             "label": "Fork 镜像与提交 SHA 校验",
@@ -1113,7 +1113,7 @@
       },
       "sources": [
         "https://github.com/zhongweili/nanobanana-mcp-server",
-        "https://github.com/Krittof/nanobanana-mcp-server",
+        "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/nanobanana-mcp-server",
         "https://pypi.org/project/nanobanana-mcp-server/"
       ]
     },
@@ -1146,7 +1146,7 @@
       ],
       "links": {
         "upstream": "https://github.com/tengmmvp/Seedream_MCP",
-        "fork": "https://github.com/Krittof/Seedream_MCP"
+        "fork": "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/seedream-mcp"
       },
       "repoMeta": {
         "stars": 27,
@@ -1266,7 +1266,7 @@
         "realArtifact": false,
         "forkVerified": true,
         "pinnedCommit": "fb03e18849beacde0a558ec3d0c0b9bc141e2aa1",
-        "summary": "已核验 Krittof/Seedream_MCP 提交 SHA 与 MIT 许可，静态安全扫描无恶意 IoC；Fork 隔离 venv（5.0.0-alpha.2）与 PyPI 锁定稳定版 uvx ==4.2.0 均通过 MCP 2025-11-25 stdio 握手并暴露 6 个中文工具，离线调用 get_model_info 成功返回能力快照；pytest 离线测试 4068/4184 通过（64 项为 Windows Web 流式文件与换行契约差异）。",
+        "summary": "已核验 packages/image/seedream-mcp 提交 SHA 与 MIT 许可，静态安全扫描无恶意 IoC；Fork 隔离 venv（5.0.0-alpha.2）与 PyPI 锁定稳定版 uvx ==4.2.0 均通过 MCP 2025-11-25 stdio 握手并暴露 6 个中文工具，离线调用 get_model_info 成功返回能力快照；pytest 离线测试 4068/4184 通过（64 项为 Windows Web 流式文件与换行契约差异）。",
         "checks": [
           {
             "label": "Fork 镜像与提交 SHA 校验",
@@ -1303,7 +1303,7 @@
       },
       "sources": [
         "https://github.com/tengmmvp/Seedream_MCP",
-        "https://github.com/Krittof/Seedream_MCP",
+        "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/seedream-mcp",
         "https://pypi.org/project/seedream-image-mcp/"
       ]
     },
@@ -3322,7 +3322,7 @@
       ],
       "links": {
         "upstream": "https://github.com/tscircuit/skill",
-        "fork": "https://github.com/Krittof/tscircuit-skill",
+        "fork": "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/tscircuit-skill",
         "docs": "https://docs.tscircuit.com"
       },
       "repoMeta": {
@@ -3342,7 +3342,7 @@
         "dsh": {
           "level": "config",
           "notes": "使用 npx skills 简写加完整 40 位 SHA 写入 .agents/skills/tscircuit，DSH 与 Qoder 同时可发现；搭配本机 tscircuit CLI 产出原理图、PCB 与 Gerber。",
-          "command": "npx -y skills@1.12.2 add Krittof/tscircuit-skill@a3e7a6aa89c3521c1ac1fd0f32230f03e4bba95b --skill tscircuit -a qoder --copy -y",
+          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref 839f09fde7c0f869908099272ef270cf2b22732f --path packages/circuit/tscircuit-skill --client dsh --dry-run",
           "targetPath": "<项目>/.agents/skills/tscircuit",
           "steps": [
             "在项目根目录运行上方固定 SHA 命令",
@@ -3354,7 +3354,7 @@
         "qoder": {
           "level": "config",
           "notes": "已真机实测 npx skills 简写安装到 .agents/skills/tscircuit 并被 Qoder 自动识别。注意勿用 qodercn skills install <gitURL> 裸装根 SKILL.md；同时注意其 frontmatter 含 Bash 预授权，审阅后再启用。",
-          "command": "npx -y skills@1.12.2 add Krittof/tscircuit-skill@a3e7a6aa89c3521c1ac1fd0f32230f03e4bba95b --skill tscircuit -a qoder --copy -y",
+          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref 839f09fde7c0f869908099272ef270cf2b22732f --path packages/circuit/tscircuit-skill --client qoder --dry-run",
           "targetPath": "<项目>/.agents/skills/tscircuit",
           "steps": [
             "使用上方简写 owner/repo@<40位SHA> 安装（完整 URL+@SHA 会报误导性认证错）",
@@ -3367,7 +3367,7 @@
           "notes": "WorkBuddy 桌面端请下载固定 commit 的仓库并复制为 ~/.workbuddy/skills/tscircuit（或在桌面 UI 上传技能 ZIP）；注意 -a codebuddy 仅写入 CodeBuddy CLI 的 .codebuddy/skills，桌面端不会直接读取。",
           "targetPath": "桌面端 ~/.workbuddy/skills/tscircuit（项目级 .workbuddy/skills/tscircuit）",
           "steps": [
-            "下载 Krittof/tscircuit-skill 锁定 commit 并复制到 ~/.workbuddy/skills/tscircuit",
+            "从单仓库快照目录 https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/tscircuit-skill 下载，将 SKILL.md 所在目录复制到 ~/.workbuddy/skills/tscircuit",
             "确保本机 Node.js 环境已装 tscircuit CLI"
           ],
           "docUrl": "https://docs.tscircuit.com"
@@ -3389,7 +3389,7 @@
         "statusLabel": "L3 实测产出 NE555 原理图 / PCB / Gerber / KiCad 文件（含 Fork 技能验证）",
         "testedAt": "2026-12-25",
         "environment": "Windows 11 x64 · Node 24.21 · tscircuit@0.0.3389 · @tscircuit/core@0.0.2559",
-        "summary": "合并核验 Krittof/tscircuit-skill（MIT，commit a3e7a6aa...）技能落盘与 tscircuit 生态实跑：纯离线零外网产出 NE555 闪灯电路原理图 SVG、PCB SVG、组合预览图、Gerber ZIP、BOM/坐标 CSV、可读网表及 .kicad_sch/.kicad_pcb，9 元件 7 网络全部铜连通（17 铜线 15 过孔）。局限：本机未装 KiCad，未做 KiCad ERC/DRC 与 CAM 复检。",
+        "summary": "合并核验 packages/circuit/tscircuit-skill（MIT，commit a3e7a6aa...）技能落盘与 tscircuit 生态实跑：纯离线零外网产出 NE555 闪灯电路原理图 SVG、PCB SVG、组合预览图、Gerber ZIP、BOM/坐标 CSV、可读网表及 .kicad_sch/.kicad_pcb，9 元件 7 网络全部铜连通（17 铜线 15 过孔）。局限：本机未装 KiCad，未做 KiCad ERC/DRC 与 CAM 复检。",
         "realArtifact": true,
         "forkVerified": true,
         "pinnedCommit": "a3e7a6aa89c3521c1ac1fd0f32230f03e4bba95b",
@@ -3397,7 +3397,7 @@
           {
             "label": "Fork SHA 一致性与 MIT 许可核验",
             "status": "pass",
-            "detail": "Krittof/tscircuit-skill 与上游 tscircuit/skill 均为 a3e7a6aa89c3521c1ac1fd0f32230f03e4bba95b（MIT）"
+            "detail": "packages/circuit/tscircuit-skill 与上游 tscircuit/skill 均为 a3e7a6aa89c3521c1ac1fd0f32230f03e4bba95b（MIT）"
           },
           {
             "label": "npx skills@1.12.2 跨端安装与 Qoder 自动发现",
@@ -3426,14 +3426,14 @@
         ]
       },
       "sources": [
-        "https://github.com/Krittof/tscircuit-skill",
+        "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/tscircuit-skill",
         "https://github.com/tscircuit/skill",
         "https://docs.tscircuit.com"
       ],
       "skillSource": {
-        "repo": "Krittof/tscircuit-skill",
-        "ref": "a3e7a6aa89c3521c1ac1fd0f32230f03e4bba95b",
-        "path": "."
+        "repo": "Krittof/awesome-creator-kit",
+        "ref": "839f09fde7c0f869908099272ef270cf2b22732f",
+        "path": "packages/circuit/tscircuit-skill"
       },
       "demoImages": [
         {
@@ -3605,8 +3605,8 @@
       ],
       "links": {
         "upstream": "https://github.com/mixelpixx/KiCAD-MCP-Server",
-        "fork": "https://github.com/Krittof/KiCAD-MCP-Server",
-        "docs": "https://github.com/Krittof/KiCAD-MCP-Server/tree/stable"
+        "fork": "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server",
+        "docs": "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server"
       },
       "repoMeta": {
         "stars": 4117,
@@ -3637,10 +3637,10 @@
           },
           "steps": [
             "本机安装 KiCad 9 或 KiCad 10（推荐 KiCad 10，并确认 kicad-cli 与捆绑 Python 可用）。",
-            "克隆稳定分支：git clone --branch stable https://github.com/Krittof/KiCAD-MCP-Server.git，执行 npm ci --ignore-scripts && npm run build。",
+            "克隆稳定分支：git clone --branch stable https://github.com/mixelpixx/KiCAD-MCP-Server.git，执行 npm ci --ignore-scripts && npm run build。",
             "将 dshMcpServer 写入 cordis.patch.yml（需修改电路时移除 readonly，按需保留 KICAD_MCP_TOOLBOXES=core）。"
           ],
-          "docUrl": "https://github.com/Krittof/KiCAD-MCP-Server/tree/stable",
+          "docUrl": "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server",
           "configLabel": "DSH cordis.patch.yml 追加片段（YAML）",
           "configText": "- insert:\n    - id: 'makerkit-mcp-kicad'\n      name: '@deepseek-ai/dsh-mcp-manager/server'\n      config:\n        serverName: 'kicad'\n        transport: 'stdio'\n        command: 'node'\n        args:\n          - '/path/to/KiCAD-MCP-Server/dist/index.js'\n        env:\n          KICAD_MCP_OPERATING_MODE: 'readonly'\n          KICAD_MCP_TOOLBOXES: 'core'\n        toolCallTimeoutMs: 120000\n        startupTimeoutMs: 60000"
         },
@@ -3662,7 +3662,7 @@
           },
           "command": "qodercn mcp add kicad -s user -e KICAD_MCP_OPERATING_MODE=readonly -e KICAD_MCP_TOOLBOXES=core -- node /path/to/KiCAD-MCP-Server/dist/index.js",
           "steps": [
-            "安装 KiCad 9/10，克隆 Krittof/KiCAD-MCP-Server 的 stable 分支并执行 npm ci --ignore-scripts && npm run build。",
+            "安装 KiCad 9/10，下载单仓库内已整合的原 stable 分支源码快照（https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server）后，进入该目录执行 npm ci --ignore-scripts 与 npm run build（已锁定 v2.10.0）。",
             "在 Qoder 中通过 qodercn mcp add 或编辑配置文件注册 node <path>/dist/index.js。",
             "重启 Qoder 后确认 list_toolboxes / list_tool_categories 可正常响应。"
           ],
@@ -3687,7 +3687,7 @@
             }
           },
           "steps": [
-            "本机安装 KiCad 9/10，克隆并构建 Krittof/KiCAD-MCP-Server 的 stable 分支（v2.10.0）。",
+            "本机安装 KiCad 9/10，下载单仓库内已整合的原 stable 分支源码快照（https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server，v2.10.0）并完成构建。",
             "将 mcpServers 合并进 ~/.workbuddy/mcp.json 并替换 dist/index.js 为实际路径。",
             "重启 WorkBuddy 检查工具列表连接成功。"
           ],
@@ -3719,7 +3719,7 @@
         "realArtifact": false,
         "forkVerified": true,
         "pinnedCommit": "069e08bf48f44dc8ff648841eb76273d059b7e5d",
-        "summary": "已核验 Krittof/KiCAD-MCP-Server stable 分支（v2.10.0，069e08bf）SHA 与 MIT 许可；隔离 npm ci --ignore-scripts、tsc 构建与 210/210 TS 单测全部通过；在无 KiCad 环境下完成 MCP 2025-11-25 握手（readonly 90 工具、默认 260 工具、toolboxes=core 37 工具）且 list_tool_categories / list_toolboxes 均成功返回。由于本机未安装 KiCad 桌面端，pcbnew / IPC / ERC / DRC / Gerber 实板操作未执行。",
+        "summary": "已核验 packages/circuit/kicad-mcp-server stable 分支（v2.10.0，069e08bf）SHA 与 MIT 许可；隔离 npm ci --ignore-scripts、tsc 构建与 210/210 TS 单测全部通过；在无 KiCad 环境下完成 MCP 2025-11-25 握手（readonly 90 工具、默认 260 工具、toolboxes=core 37 工具）且 list_tool_categories / list_toolboxes 均成功返回。由于本机未安装 KiCad 桌面端，pcbnew / IPC / ERC / DRC / Gerber 实板操作未执行。",
         "checks": [
           {
             "label": "Fork 镜像 stable 分支 SHA 与许可校验",
@@ -3761,9 +3761,8 @@
       },
       "sources": [
         "https://github.com/mixelpixx/KiCAD-MCP-Server",
-        "https://github.com/Krittof/KiCAD-MCP-Server/tree/stable",
-        "https://github.com/mixelpixx/KiCAD-MCP-Server/discussions/682",
-        "https://github.com/Krittof/KiCAD-MCP-Server"
+        "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server",
+        "https://github.com/mixelpixx/KiCAD-MCP-Server/discussions/682"
       ]
     },
     {
@@ -3795,7 +3794,7 @@
       ],
       "links": {
         "upstream": "https://github.com/aklofas/kicad-happy",
-        "fork": "https://github.com/Krittof/kicad-happy",
+        "fork": "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-happy",
         "docs": "https://github.com/aklofas/kicad-happy/blob/main/install-guidance.md"
       },
       "repoMeta": {
@@ -3814,7 +3813,7 @@
         "dsh": {
           "level": "config",
           "notes": "零 pip 依赖纯 Python 审查技能包；推荐先装核心 4 技能（kicad/spice/bom/lcsc），写 .agents/skills 同时覆盖 DSH 与 Qoder。",
-          "command": "npx -y skills@1.12.2 add Krittof/kicad-happy@84dd153ff6bb4f9489d8d2d1876bdc94b338bda1 --skill kicad spice bom lcsc -a qoder --copy -y",
+          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref 839f09fde7c0f869908099272ef270cf2b22732f --path packages/circuit/kicad-happy/skills/kicad --path packages/circuit/kicad-happy/skills/spice --path packages/circuit/kicad-happy/skills/bom --path packages/circuit/kicad-happy/skills/lcsc --client dsh --dry-run",
           "targetPath": "<项目>/.agents/skills/{kicad,spice,bom,lcsc}",
           "steps": [
             "运行上方固定 SHA 命令安装核心 4 技能（全量 11 个可改用 --skill '*' 或手动复制 skills/ 子目录）",
@@ -3825,7 +3824,7 @@
         "qoder": {
           "level": "config",
           "notes": "全部 11 个 SKILL.md 均已核验不含 allowed-tools，name 严格等于目录名；可直接用 npx skills 简写安装。",
-          "command": "npx -y skills@1.12.2 add Krittof/kicad-happy@84dd153ff6bb4f9489d8d2d1876bdc94b338bda1 --skill kicad spice bom lcsc -a qoder --copy -y",
+          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref 839f09fde7c0f869908099272ef270cf2b22732f --path packages/circuit/kicad-happy/skills/kicad --path packages/circuit/kicad-happy/skills/spice --path packages/circuit/kicad-happy/skills/bom --path packages/circuit/kicad-happy/skills/lcsc --client qoder --dry-run",
           "targetPath": "<项目>/.agents/skills/{kicad,spice,bom,lcsc}",
           "steps": [
             "运行上方固定 SHA 命令安装核心 4 技能",
@@ -3838,7 +3837,7 @@
           "notes": "WorkBuddy 桌面端请下载锁定 commit 的仓库，将 skills/{kicad,spice,bom,lcsc} 复制到 ~/.workbuddy/skills/ 并在「已安装技能」启用（-a codebuddy 仅写入 CodeBuddy CLI 的 .codebuddy/skills）。",
           "targetPath": "桌面端 ~/.workbuddy/skills/（项目级 .workbuddy/skills/）",
           "steps": [
-            "下载 Krittof/kicad-happy 锁定 commit 后复制核心 4 个技能目录至 ~/.workbuddy/skills/",
+            "从单仓库快照目录 https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-happy 下载，将其中 skills/ 下的 kicad、spice、bom、lcsc 四个技能子目录复制至 ~/.workbuddy/skills/",
             "在桌面端技能列表中确认启用"
           ],
           "docUrl": "https://github.com/aklofas/kicad-happy/blob/main/install-guidance.md"
@@ -3912,19 +3911,24 @@
         ]
       },
       "sources": [
-        "https://github.com/Krittof/kicad-happy",
+        "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-happy",
         "https://github.com/aklofas/kicad-happy",
         "https://github.com/aklofas/kicad-happy/blob/main/install-guidance.md"
       ],
       "skillSource": {
-        "repo": "Krittof/kicad-happy",
-        "ref": "84dd153ff6bb4f9489d8d2d1876bdc94b338bda1",
-        "path": "skills/kicad"
+        "repo": "Krittof/awesome-creator-kit",
+        "ref": "839f09fde7c0f869908099272ef270cf2b22732f",
+        "path": "packages/circuit/kicad-happy/skills/kicad",
+        "extraPaths": [
+          "packages/circuit/kicad-happy/skills/spice",
+          "packages/circuit/kicad-happy/skills/bom",
+          "packages/circuit/kicad-happy/skills/lcsc"
+        ]
       },
       "extraSkillPaths": [
-        "skills/spice",
-        "skills/bom",
-        "skills/lcsc"
+        "packages/circuit/kicad-happy/skills/spice",
+        "packages/circuit/kicad-happy/skills/bom",
+        "packages/circuit/kicad-happy/skills/lcsc"
       ]
     },
     {
@@ -3958,7 +3962,7 @@
       ],
       "links": {
         "upstream": "https://github.com/zhoushoujianwork/easyeda-agent",
-        "fork": "https://github.com/Krittof/easyeda-agent"
+        "fork": "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/easyeda-agent"
       },
       "repoMeta": {
         "stars": 1672,
@@ -3992,7 +3996,7 @@
             "startupTimeoutMs": 60000
           },
           "steps": [
-            "克隆 Krittof/easyeda-agent@add9e801a3351d8d56f85c3bb6a3749bca8f22c3 并在 mcp/ 执行 npm ci --ignore-scripts",
+            "下载单仓库内源码快照 https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/easyeda-agent 后进入其中 mcp/ 子目录执行 npm ci --ignore-scripts 并完成构建（固定 commit add9e801a335）",
             "准备本机 easyeda Go CLI、启动 EasyEDA Pro 桌面端、导入 .eext 连接器并开启“允许外部交互”",
             "将 dsh-mcp-manager/server（DSH 0.2.x 改用 dsh-mcp-client） 配置写入 profile 的 cordis.patch.yml 并替换占位路径"
           ],
@@ -4015,7 +4019,7 @@
             }
           },
           "steps": [
-            "克隆 Krittof/easyeda-agent@add9e801a3351d8d56f85c3bb6a3749bca8f22c3 并在 mcp/ 执行 npm ci --ignore-scripts",
+            "下载单仓库内源码快照 https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/easyeda-agent 后进入其中 mcp/ 子目录执行 npm ci --ignore-scripts 并完成构建（固定 commit add9e801a335）",
             "准备本机 easyeda Go CLI，并在 EasyEDA Pro 导入 .eext 连接器及开启“允许外部交互”",
             "将 mcpServers 配置合并进 Qoder MCP 配置并替换占位路径"
           ],
@@ -4038,7 +4042,7 @@
             }
           },
           "steps": [
-            "克隆 Krittof/easyeda-agent@add9e801a3351d8d56f85c3bb6a3749bca8f22c3 并在 mcp/ 执行 npm ci --ignore-scripts",
+            "下载单仓库内源码快照 https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/easyeda-agent 后进入其中 mcp/ 子目录执行 npm ci --ignore-scripts 并完成构建（固定 commit add9e801a335）",
             "准备本机 easyeda Go CLI，并在 EasyEDA Pro 导入 .eext 连接器及开启“允许外部交互”",
             "将 mcpServers 配置写入 WorkBuddy MCP 设置并替换占位路径"
           ],
@@ -4108,13 +4112,13 @@
         ]
       },
       "sources": [
-        "https://github.com/Krittof/easyeda-agent",
+        "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/easyeda-agent",
         "https://github.com/zhoushoujianwork/easyeda-agent"
       ],
       "skillSource": {
-        "repo": "Krittof/easyeda-agent",
-        "ref": "add9e801a3351d8d56f85c3bb6a3749bca8f22c3",
-        "path": ".agents/skills/easyeda-agent"
+        "repo": "Krittof/awesome-creator-kit",
+        "ref": "839f09fde7c0f869908099272ef270cf2b22732f",
+        "path": "packages/circuit/easyeda-agent/.agents/skills/easyeda-agent"
       }
     },
     {
@@ -4963,7 +4967,7 @@
       ],
       "links": {
         "upstream": "https://github.com/cathrynlavery/diagram-design",
-        "fork": "https://github.com/Krittof/diagram-design"
+        "fork": "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/general/diagram-design"
       },
       "repoMeta": {
         "stars": 83982,
@@ -4977,7 +4981,7 @@
         "dsh": {
           "level": "config",
           "notes": "纯本地 HTML/SVG 架构图规范与几何校验脚本，写入 .agents/skills/diagram-design 同时供 DSH 与 Qoder 使用。",
-          "command": "npx -y skills@1.12.2 add Krittof/diagram-design@aadb0331b392a43329d6bae45f5976e22a519a24 --skill diagram-design -a qoder --copy -y",
+          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref 839f09fde7c0f869908099272ef270cf2b22732f --path packages/general/diagram-design/skills/diagram-design --client dsh --dry-run",
           "targetPath": "<项目>/.agents/skills/diagram-design",
           "steps": [
             "运行上方固定 SHA 命令安装到项目 .agents/skills",
@@ -4988,7 +4992,7 @@
         "qoder": {
           "level": "config",
           "notes": "官方 README 已列 Qoder 支持；使用固定 40 位 SHA 简写装到 .agents/skills，生成图表后可自动跑几何校验脚本。",
-          "command": "npx -y skills@1.12.2 add Krittof/diagram-design@aadb0331b392a43329d6bae45f5976e22a519a24 --skill diagram-design -a qoder --copy -y",
+          "command": "python makerkit_install.py skills --git Krittof/awesome-creator-kit --ref 839f09fde7c0f869908099272ef270cf2b22732f --path packages/general/diagram-design/skills/diagram-design --client qoder --dry-run",
           "targetPath": "<项目>/.agents/skills/diagram-design",
           "steps": [
             "运行上方固定 SHA 命令安装",
@@ -5001,7 +5005,7 @@
           "notes": "WorkBuddy 桌面端请下载固定 commit 后把 skills/diagram-design 复制到 ~/.workbuddy/skills/diagram-design 或通过 UI 上传 ZIP（-a codebuddy 仅写入 CodeBuddy CLI 的 .codebuddy/skills）。",
           "targetPath": "桌面端 ~/.workbuddy/skills/diagram-design（项目级 .workbuddy/skills/diagram-design）",
           "steps": [
-            "下载 Krittof/diagram-design 锁定 commit 并将 skills/diagram-design 复制到 ~/.workbuddy/skills/diagram-design",
+            "从单仓库快照目录 https://github.com/Krittof/awesome-creator-kit/tree/main/packages/general/diagram-design 下载，将其中 skills/diagram-design 目录复制到 ~/.workbuddy/skills/diagram-design",
             "运行内置 Python 标准库校验脚本确认版面零重叠"
           ],
           "docUrl": "https://github.com/cathrynlavery/diagram-design"
@@ -5027,7 +5031,7 @@
         "realArtifact": true,
         "forkVerified": true,
         "pinnedCommit": "aadb0331b392a43329d6bae45f5976e22a519a24",
-        "summary": "Skill 规范 + 几何校验脚本 + 本地 SVG 渲染，非扩散模型生图。已核验 Krittof/diagram-design 提交 SHA 与 MIT 许可；按 SKILL.md 规则构建离线中文架构图 离线 SVG 架构图与渲染 PNG 样本，通过 python -B -I verify_geometry.py（0 findings）与 self_check.py --offline（OK），并用本机 Chrome 渲染 离线 SVG 架构图与渲染 PNG 样本 完成人工视觉复核。",
+        "summary": "Skill 规范 + 几何校验脚本 + 本地 SVG 渲染，非扩散模型生图。已核验 packages/general/diagram-design 提交 SHA 与 MIT 许可；按 SKILL.md 规则构建离线中文架构图 离线 SVG 架构图与渲染 PNG 样本，通过 python -B -I verify_geometry.py（0 findings）与 self_check.py --offline（OK），并用本机 Chrome 渲染 离线 SVG 架构图与渲染 PNG 样本 完成人工视觉复核。",
         "checks": [
           {
             "label": "Fork 镜像与提交 SHA 校验",
@@ -5063,13 +5067,12 @@
       },
       "sources": [
         "https://github.com/cathrynlavery/diagram-design",
-        "https://github.com/Krittof/diagram-design",
-        "https://github.com/Krittof/diagram-design/blob/aadb0331b392a43329d6bae45f5976e22a519a24/skills/diagram-design/SKILL.md"
+        "https://github.com/Krittof/awesome-creator-kit/tree/main/packages/general/diagram-design"
       ],
       "skillSource": {
-        "repo": "Krittof/diagram-design",
-        "ref": "aadb0331b392a43329d6bae45f5976e22a519a24",
-        "path": "skills/diagram-design"
+        "repo": "Krittof/awesome-creator-kit",
+        "ref": "839f09fde7c0f869908099272ef270cf2b22732f",
+        "path": "packages/general/diagram-design/skills/diagram-design"
       },
       "demoImages": [
         {
