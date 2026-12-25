@@ -99,7 +99,7 @@
 
 | 平台 | 静态站/免费档 | 付费起步与计量（以官网为准） | 自带运维自治与 AI 边界 |
 | :--- | :--- | :--- | :--- |
-| **Cloudflare Pages / Workers** | Pages Free $0：每月 **500 次构建**、单文件上限 **25 MiB**、最多 20,000 文件、自定义域名 100 个/项目；Workers Static Assets 官方明确**静态资产请求免费且不限量、无资产存储费**（只有匹配静态文件时不执行 Worker 脚本） | Workers Paid $5/月起（含 1,000 万请求/月 + $0.30/额外百万请求等，以官网价格页为准） | Pages 有 Preview Deployments 与**即时 Rollback**（保留最近 100 次部署 + 当前生产部署，其余超 30 天删除）；官方文档当前建议新建静态/全栈项目优先看 Workers Static Assets。AI 可接官方 `cloudflare/mcp`。**注意 Workers Range 坑**：静态资产对 `Range` 请求默认返回 200 全文件而非 206（Safari 视频播放需通过 Worker 包装返回 206 或改用对象存储）；启用 `run_worker_first` 后免费档 Worker 额度耗尽会返回 **429** 而不回退静态文件。 |
+| **Cloudflare Pages / Workers** | Pages Free $0：每月 **500 次构建**、单文件上限 **25 MiB**、最多 20,000 文件、自定义域名 100 个/项目；Workers Static Assets 官方明确**静态资产请求免费且不限量、无资产存储费**（只有匹配静态文件时不执行 Worker 脚本） | Workers Paid $5/月起（含 1,000 万请求/月 + $0.30/额外百万请求等，以官网价格页为准） | 纯静态托管无需写 Worker 代码；注意官方文档说明 Pages 对 HTTP Range 请求同样返回 200 全文件而非 206（与 Workers Static Assets 相同），依赖 206 的客户端仍需自定义函数或支持 Range 的对象存储 |
 | **Vercel** | Hobby $0：**仅限非商业个人用途**（官方说明商业用途须用 Pro/Enterprise）；含 1M CDN 请求/月、100 GB 传输/月等额度 | Pro **$20/月/开发者席位**（含 $20/月用量抵扣额度），按用量超额计费；有 Spend Management 预算（新 Pro 团队默认按需预算 $200，可配置达 100% 时自动暂停项目） | 内建 Preview、Instant Rollback、自动部署。闭源 AI **Vercel Agent（Beta）**在 Pro 档提供，官方价格页列为 **$0.25/百万 tokens + 模型 token 成本透传**（含 Investigations/Code Review 等类别）。 |
 | **Railway** | Free Trial $0（$5 一次性额度 30 天）；Free $0 含 $5/月额度，但容器服务无出站活动 **5–10 分钟即休眠**（且 Free 档自定义域名数为 0）；Static Websites 静态 CDN 托管免费且不休眠（Free 自定义域名同样 0 个） | Hobby **$5/月**（含 $5 用量额度，常驻不休眠，2 个自定义域名）；Pro **$20/月/工作区**（含 $20 用量额度）。资源约内存 $10/GB·月、CPU $20/vCPU·月、出站 $0.05/GB | 平台负责构建部署、健康检查与回滚；支持用量硬上限（**注意到达硬上限 100% 会把工作负载下线**，需把告警设在 50%/80% 提前介入）。页面提及 Railway Agent 用量有独立限制（闭源平台 AI，以文档为准）。 |
 | **Fly.io** | 个人组织 Free 计划 $0/月费：无信用卡给 $1 一次性额度（7 天有效），绑卡后每月 **$5 用量额度**（最多 3 台非 performance Machines，超 $5 自动转 Developer 按量付费） | Developer 无月平台费按资源计费；最小常开 `shared-cpu-1x` 256MB 机器在低价区约 **$2.19/30 天**，512MB 约 **$3.69**；Managed Postgres Developer 档 $4/月（官方小 Web 应用+库示例合计约 $9.39/月）；独立 IPv4 可选 $2/月 | 按秒计 Machine 运行费，auto-stop/start 省钱但带来唤醒延迟；平台管健康检查与版本回滚。官方提供 `fly setup agent` 与托管 MCP `https://mcp.fly.io`。 |
@@ -327,8 +327,8 @@ MakerKit 站点全部静态资源在 **`site/` 目录**（无后端 API，数据
 
 | 托管方式 | 月成本 | MakerKit 适配细节 | 结论 |
 | :--- | :--- | :--- | :--- |
-| **Cloudflare Pages**（静态输出目录设为 `site`） | $0 | Free 每月 500 次构建、单文件上限 25 MiB（现有素材均远小于此；若未来放 >25 MiB 高清视频需放 R2 等对象存储）、支持 Preview 与即时 Rollback（保留最近 100 次部署 + 当前生产部署，其余超 30 天清理）。纯静态托管无需写 Worker 代码，支持 HTTP Range 视频分片播放。 | **综合最省心首选**（直接 Git 集成或 CI 上传产物）。 |
-| **Cloudflare Workers Static Assets** | 纯静态请求官方明确免费且不限量 | Cloudflare 当前推荐新项目优先用它，但注意：① 默认 `Range` 请求返回 **200 全文件而非 206**，Safari 播放 MakerKit MP4 需配置 `run_worker_first` 并用 Worker 调 `env.ASSETS.fetch()` 转成 206 响应（或视频放 R2）；② 开了 `run_worker_first` 后免费档 Worker 请求额度耗尽会返回 **429** 而非回退静态文件；③ 部署切换瞬间有轻微版本倾斜（version skew）窗口。 | 愿意写少量 Worker 代码处理视频 Range 时选；否则 Pages 更省事。 |
+| **Cloudflare Pages**（静态输出目录设为 `site`） | $0 | 纯静态托管无需写 Worker 代码；注意官方文档说明 Pages 对 HTTP Range 请求同样返回 200 全文件而非 206（与 Workers Static Assets 相同），依赖 206 的客户端仍需自定义函数或支持 Range 的对象存储 | **综合最省心首选**（直接 Git 集成或 CI 上传产物）。 |
+| **Cloudflare Workers Static Assets** | 纯静态请求官方明确免费且不限量 | Cloudflare 当前推荐新项目优先用它，但注意：① 默认 `Range` 请求返回 **200 全文件而非 206**，Safari 播放 MakerKit MP4 需配置 `run_worker_first` 并用 Worker 调 `env.ASSETS.fetch()` 转成 206 响应（或视频放 R2）；② 开了 `run_worker_first` 后免费档 Worker 请求额度耗尽会返回 **429** 而非回退静态文件；③ 部署切换瞬间有轻微版本倾斜（version skew）窗口。 | 两者原生 Range 行为一致（均为 200）；选 Pages 还是 Workers Static Assets 取决于 Git 集成简易度、构建额度与回滚需求，而非 Range 差异 |
 | **GitHub Pages** | $0（公开仓库） | 官方支持自定义域名与自动 HTTPS，用官方 `upload-pages-artifact`（指定 `site`）+ `deploy-pages` 发布。若不用自定义域名而是 `github.io/<仓库名>/` 子路径，需确认 HTML 内资源引用路径兼容前缀。回滚用 revert PR 重发。 | 仓库公开、绑自定义域名时零成本优选之一。 |
 | **VPS Caddy + 软链接版本目录** | 用已有 VPS 则 $0 新增 | 每次发布解压到独立 `releases/<sha>` 目录，原子切换 `current` 软链接，Caddy 根目录指 `current`。回滚即切回旧软链接，毫秒级，大视频也不受 25 MiB 限制。 | 受众主要在国内、需同机配合 API/Bot 时首选。 |
 | **Qoder Sites** | 当前限时免费（额度可动态调整，超额可能限制新建或暂停高用量站点公开访问） | Free 个人档仅支持静态部署（不支持数据库/存储）；预览不影响线上；适合快速发布草稿和 Agent 演示。因限免政策动态调整，建议作预览/副本而非唯一生产主站。 | 演示与快速预览很好，正式生产主站优先前几种。 |
@@ -360,7 +360,7 @@ MakerKit 站点全部静态资源在 **`site/` 目录**（无后端 API，数据
   - `--tools`：限制可用**内置工具**（`""` 全禁内置工具，配合 MCP 使用前先实测验证行为）。
   - **`--mcp-config <path>` + `--strict-mcp-config` + `--allowed-mcp-server-names`**：严格模式跳过 settings 和 `.mcp.json` 里的 MCP（默认也不加载插件 MCP），只加载你指定的受信只读配置文件，杜绝项目仓库 `.mcp.json` 投毒。
   - `--config-dir <dir>` / 环境变量 `QODER_CONFIG_DIR` / `--settings <path或JSON>` / `--setting-sources`：用独立配置目录或专用系统用户隔离个人开发配置，不让个人全局高权限 MCP Token 进入自动巡检。
-- **MCP 配置字段（`mcpServers`）**：支持 `stdio` / `sse` / `http` 等类型；`includeTools`（仅注册列出的工具）与 `excludeTools`（排除列出的工具）用于裁剪工具面；`timeout` 限制单次工具调用毫秒数（至少 1000）；`trust: true` 和 `alwaysAllow` 会跳过确认，运维里别开。`mcp.lazyLoad` 默认 `true`（懒加载工具定义省首轮 token）。具体 MCP 工具名先用 `qoder mcp list` 查实际名称再填进 `includeTools`，不要猜。
+- **MCP 配置字段（`mcpServers`）**：支持 `stdio` / `sse` / `http` 等类型；`includeTools`（仅注册列出的工具）与 `excludeTools`（排除列出的工具）用于裁剪工具面；`timeout` 限制单次工具调用毫秒数（至少 1000）；`trust: true` 和 `alwaysAllow` 会跳过确认，运维里别开。`mcp.lazyLoad` 默认 `true`（懒加载工具定义省首轮 token）。核对服务器是否写入配置可用 `qoder mcp list`（注意它只列服务器与连接状态、不拉起子进程做工具发现，不能用来查工具名）；要拿 `includeTools` 的具体工具名，应在会话内用 `/mcp`（或先 `/mcp reload`）连接后查看工具列表，或临时跑一个带只读权限的会话让 Agent 列出 `mcp__<server>__*` 工具名，不要凭猜测填写。
 - **认证环境变量**：`QODER_PERSONAL_ACCESS_TOKEN`（个人 PAT）或 `QODER_SERVICE_ACCOUNT_KEY`（服务账号 Key，自动换短期 SAT 且仅存内存；**会停用自定义模型 BYOK**）。两者**互斥不可同时设置**（否则报错）。配在 CI Secrets 或受限系统环境文件里，不进仓库。
 
 ### 8.2 内置定时任务与 `/loop` 的真实边界（生产定时不靠它们单独扛）

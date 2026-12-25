@@ -2,11 +2,11 @@
 
 > 面向 **DSH（DeepSeek Harness）**、**Qoder**、**WorkBuddy** 三类客户端的画图、视频生成、专业电路、个人高效、桌面操控、线描线稿等能力精选清单。社区非官方整理，持续核验更新。
 
-- **精选条目**：40 项（分布于 4 个能力分类）
-- **验证分级**：L3 实机产物 6 · L2 隔离协议/构建验证 9（L2+L3 合计 **15** 项）· L1 源码/Schema 核验 14 · L0 链接/索引核验 11
+- **精选条目**：66 项（分布于 7 个能力分类）
+- **验证分级**：L3 实机产物 17 · L2 隔离协议/构建验证 16（L2+L3 合计 **33** 项）· L1 源码/Schema 核验 22 · L0 链接/索引核验 11
 - **锁定版本 Fork 快照**：9 个 `Krittof` 已验证快照（详见 [FORKS.md](FORKS.md)）
 - **外链核验**：— / — 可达（截至 2026-12-25）
-- **验证候选池**：覆盖 AI 画图、视频生成、专业电路与通用效率四个方向的公开候选库去重统计（共 135 个独立 GitHub 仓库）
+- **验证候选池**：覆盖 AI 画图、线描线稿、视频生成、专业电路、桌面操控、个人高效与通用效率 7 个方向；在前期 135 个公开仓库去重候选基础上，新增扩展批次 26 个去重公开候选目标（另筛除重复或不合规项）
 
 **这个仓库和 Krittof 名下的那批 Fork 是什么关系？** 日常翻阅、搜索、拿安装链接，你只需要收藏当前这一个清单仓库。其他 `Krittof` Fork 是把第三方上游代码固定到某个已验证 commit 的快照存档，作用是防止上游改动后链接内容对不上；平时不需要逐个进入它们管理。
 
@@ -22,8 +22,11 @@
 - [精选预设组合](#精选预设组合)
 - [按能力分类浏览](#按能力分类浏览)
   - [AI 画图](#ai-画图)
+  - [线描线稿](#线描线稿)
   - [视频生成](#视频生成)
   - [专业电路](#专业电路)
+  - [桌面操控](#桌面操控)
+  - [个人高效](#个人高效)
   - [通用效率](#通用效率)
 - [已验证 Fork 快照说明](#已验证-fork-快照说明)
 - [外部高质量清单导航](#外部高质量清单导航)
@@ -35,9 +38,9 @@
 
 | 客户端 | 原生 + 可直接配置条目数 | 推荐优先查看 | 配置入口说明 |
 |---|---|---|---|
-| **DSH · DeepSeek Harness** | 24 项 | [阿里云百炼官方 CLI（bailian-cli / bl）](https://github.com/modelstudioai/cli)、[dsh-image-gen（DSH 原生多模型画图插件）](https://github.com/shanliuling/dsh-image-gen)、[mcp-image（多后端跨端生图 MCP）](https://github.com/shinpr/mcp-image)、[Remotion 官方 Agent Skills（程序化视频）](https://github.com/remotion-dev/skills)、[MiniMax 官方 MCP（海螺视频 + 图像 + 语音）](https://github.com/MiniMax-AI/MiniMax-MCP) | 原生插件 `dsh plugin add`；Skill 放 `.dsh/skills`；MCP 合并 profile `cordis.patch.yml`（区分 0.2.x 与 0.3.x） |
-| **Qoder（CLI / IDE）** | 28 项 | [Qoder 内置 ImageGen](https://docs.qoder.com/zh/release-notes/qoder-cli)、[阿里云百炼官方 CLI（bailian-cli / bl）](https://github.com/modelstudioai/cli)、[mcp-image（多后端跨端生图 MCP）](https://github.com/shinpr/mcp-image)、[Remotion 官方 Agent Skills（程序化视频）](https://github.com/remotion-dev/skills)、[MiniMax 官方 MCP（海螺视频 + 图像 + 语音）](https://github.com/MiniMax-AI/MiniMax-MCP) | Skill 放 `.qoder/skills` 或 `.agents/skills`；MCP 写 `mcpServers` 或使用 IDE 官方 Deeplink 弹窗确认 |
-| **WorkBuddy（桌面为主）** | 28 项 | [阿里云百炼官方 CLI（bailian-cli / bl）](https://github.com/modelstudioai/cli)、[mcp-image（多后端跨端生图 MCP）](https://github.com/shinpr/mcp-image)、[Remotion 官方 Agent Skills（程序化视频）](https://github.com/remotion-dev/skills)、[MiniMax 官方 MCP（海螺视频 + 图像 + 语音）](https://github.com/MiniMax-AI/MiniMax-MCP)、[tscircuit + 官方 Skill（TypeScript 电路即代码）](https://github.com/tscircuit/skill) | 桌面端读写 `~/.workbuddy/mcp.json`（不带点）与 `~/.workbuddy/skills`；内置生图可直接用宿主工具 |
+| **DSH · DeepSeek Harness** | 38 项 | [阿里云百炼官方 CLI（bailian-cli / bl）](https://github.com/modelstudioai/cli)、[dsh-image-gen（DSH 原生多模型画图插件）](https://github.com/shanliuling/dsh-image-gen)、[mcp-image（多后端跨端生图 MCP）](https://github.com/shinpr/mcp-image)、[Remotion 官方 Agent Skills（程序化视频）](https://github.com/remotion-dev/skills)、[MiniMax 官方 MCP（海螺视频 + 图像 + 语音）](https://github.com/MiniMax-AI/MiniMax-MCP) | 原生插件 `dsh plugin add`；Skill 放 `.dsh/skills`；MCP 合并 profile `cordis.patch.yml`（区分 0.2.x 与 0.3.x） |
+| **Qoder（CLI / IDE）** | 43 项 | [Qoder 内置 ImageGen](https://docs.qoder.com/zh/release-notes/qoder-cli)、[阿里云百炼官方 CLI（bailian-cli / bl）](https://github.com/modelstudioai/cli)、[mcp-image（多后端跨端生图 MCP）](https://github.com/shinpr/mcp-image)、[Remotion 官方 Agent Skills（程序化视频）](https://github.com/remotion-dev/skills)、[MiniMax 官方 MCP（海螺视频 + 图像 + 语音）](https://github.com/MiniMax-AI/MiniMax-MCP) | Skill 放 `.qoder/skills` 或 `.agents/skills`；MCP 写 `mcpServers` 或使用 IDE 官方 Deeplink 弹窗确认 |
+| **WorkBuddy（桌面为主）** | 43 项 | [阿里云百炼官方 CLI（bailian-cli / bl）](https://github.com/modelstudioai/cli)、[mcp-image（多后端跨端生图 MCP）](https://github.com/shinpr/mcp-image)、[Remotion 官方 Agent Skills（程序化视频）](https://github.com/remotion-dev/skills)、[MiniMax 官方 MCP（海螺视频 + 图像 + 语音）](https://github.com/MiniMax-AI/MiniMax-MCP)、[tscircuit + 官方 Skill（TypeScript 电路即代码）](https://github.com/tscircuit/skill) | 桌面端读写 `~/.workbuddy/mcp.json`（不带点）与 `~/.workbuddy/skills`；内置生图可直接用宿主工具 |
 
 配套深度手册（本仓库内直接阅读）：[三端配置与兼容指南](guides/配置方案与三端兼容指南.md) · [AI 自动化托管调研与选型](guides/AI自动化托管调研与选型.md)
 
@@ -45,10 +48,10 @@
 
 ### 预设：国内三端省心起步
 
-- **适合场景**：国内网络直连，覆盖画图、视频与日常架构图，兼顾宿主内置与官方跨端方案
+- **适合场景**：国内网络直连，覆盖画图、视频与日常架构图，兼顾宿主内置与官方跨端方案（客户端自带的内置生图可直接使用，不纳入跨端 MCP 自动勾选）
 - **成本前提**：宿主机带基础额度 + 百炼/火山方舟/MiniMax 按量计费（中国站账号）
 - **上手难度与工作量**：低–中：先用 --dry-run --and-activate=false 预览百炼配置；注意 bl 正式写入会在 headers 落盘明文 Key，勿提交 Git
-- **包含项目**：[阿里云百炼官方 CLI（bailian-cli / bl）](https://github.com/modelstudioai/cli)、[Qoder 内置 ImageGen](https://docs.qoder.com/zh/release-notes/qoder-cli)、[WorkBuddy 内置多模态生图与后处理](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)、[Seedream_MCP（火山方舟豆包生图 MCP）](https://github.com/tengmmvp/Seedream_MCP)、[MiniMax 官方 MCP（海螺视频 + 图像 + 语音）](https://github.com/MiniMax-AI/MiniMax-MCP)、[next-ai-draw-io（可编辑 draw.io 架构与框图 MCP）](https://github.com/DayuanJiang/next-ai-draw-io)
+- **包含项目**：[阿里云百炼官方 CLI（bailian-cli / bl）](https://github.com/modelstudioai/cli)、[Seedream_MCP（火山方舟豆包生图 MCP）](https://github.com/tengmmvp/Seedream_MCP)、[MiniMax 官方 MCP（海螺视频 + 图像 + 语音）](https://github.com/MiniMax-AI/MiniMax-MCP)、[next-ai-draw-io（可编辑 draw.io 架构与框图 MCP）](https://github.com/DayuanJiang/next-ai-draw-io)
 
 ### 预设：零 API Key 本地创作优先
 
@@ -71,6 +74,20 @@
 - **上手难度与工作量**：低：纯技能与 npx/uvx 一行可用；Blender MCP 需本机 GUI 且保持高危审批
 - **包含项目**：[Anthropic 官方办公文档技能集（PDF / DOCX / XLSX / PPTX）](https://github.com/anthropics/skills)、[diagram-design（出版级 SVG 架构图 Skill + 几何校验）](https://github.com/cathrynlavery/diagram-design)、[Mermaid 图表技能 + mermaid-cli（代码化流程图）](https://github.com/softaworks/agent-toolkit)、[next-ai-draw-io（可编辑 draw.io 架构与框图 MCP）](https://github.com/DayuanJiang/next-ai-draw-io)、[Matplotlib 科研数据可视化 Skill](https://github.com/K-Dense-AI/scientific-agent-skills)、[mcp-for-blender（Blender 3D 建模与渲染 MCP）](https://github.com/ahujasid/mcp-for-blender)
 
+### 预设：个人日常高效工作流
+
+- **适合场景**：把知识管理、个人检索、笔记阅读与日常自动化交给可审阅的 Skill / MCP，减少重复操作
+- **成本前提**：以本地免费 Skill 为主，联网检索或第三方服务类按各自账号免费额度或付费套餐
+- **上手难度与工作量**：低–中：纯 Skill 复制即用，MCP 填入对应配置即可
+- **包含项目**：[QMD 本地知识库混合检索（CLI + MCP + Skill）](https://github.com/tobi/qmd)、[mcp-memory-service 本地长期记忆库（MCP）](https://github.com/doobidoo/mcp-memory-service)、[Obsidian 官方笔记技能组（obsidian-markdown / Bases / JSON Canvas）](https://github.com/obsidianmd/obsidian-skills)、[Fabric 个人提示词模式库与提炼工作流 CLI](https://github.com/danielmiessler/Fabric)、[MarkItDown MCP（本地多格式文件转 Markdown）](https://github.com/microsoft/markitdown)
+
+### 预设：让 DSH 学会线描组合（默认面向 DSH 平台）
+
+- **适合场景**：最简三条路线：离线照片转铅笔线稿 Skill、提示词生线稿规则、位图转矢量线稿 MCP；进阶雕刻/G-code 工具不默认勾选
+- **成本前提**：本地离线转线稿零 API 费；云端生图提示词路线按所用图像模型计费
+- **上手难度与工作量**：低：本地铅笔线稿只需 Pillow 与 NumPy；矢量转换使用隔离 uvx 环境
+- **包含项目**：[pencil-lineart 离线铅笔素描与矢量轮廓 Skill](https://github.com/Krittof/awesome-creator-kit/tree/cbcd6c33109562ba3c0037c62a277d1ec2986c49/skills/pencil-lineart)、[coloring-book 分龄涂色页与简笔画提示词 Skill](https://github.com/riverventures/coloring-book)、[image2svg-mcp 本地位图转 SVG 矢量 MCP（vtracer 引擎）](https://github.com/botmonster/image2svg-mcp)、[line-illustrations 几何约束单色线条插画 Skill](https://github.com/batuhankarasakal/Skills)
+
 ## 按能力分类浏览
 
 ### AI 画图
@@ -90,6 +107,21 @@
 | **Z-Image Studio（本地开源 Z-Image-Turbo MCP）**<br>MCP | 面向 Tongyi-MAI/Z-Image-Turbo 及量化权重的本地推理工具，集 CLI、WebUI 与 MCP 服务于一体。相比部署整套 ComfyUI 节点更轻… | DSH 适配 · Qoder 适配 · WB 适配 | [上游](https://github.com/iconben/z-image-studio)<br>**L0** · Apache-2.0 |
 | **Black Forest Labs 官方 FLUX MCP**<br>MCP | Black Forest Labs 官方托管的远程 MCP 服务（https://mcp.bfl.ai），通过 OAuth 登录 BFL Studio 即可调用 FLU… | DSH 适配 · Qoder 可配 · WB 可配 | [上游](https://github.com/black-forest-labs/flux-mcp) · [文档](https://docs.bfl.ai/api_integration/mcp_integration)<br>**L0** · MIT（仓库清单/插件；托管服务闭源） |
 | **SVGMaker MCP（真矢量 SVG 生成与编辑）**<br>MCP | 面向真实矢量 SVG 资产的 MIT 开源 MCP 服务，支持按提示词生成原生 SVG 路径、对已有 SVG 局部编辑以及将位图转换为矢量图，弥补常规扩散模型只输出位图… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/GenWaveLLC/svgmaker-mcp)<br>**L0** · MIT |
+
+### 线描线稿
+
+本类共 8 项精选（完整字段与全部注意点见 [catalog.json](catalog.json)）。
+
+| 项目 | 一句话简介 | 三端支持 | 链接与验证 |
+|---|---|---|---|
+| **pencil-lineart 离线铅笔素描与矢量轮廓 Skill**<br>Skill | 离线铅笔线稿与线描参考 Skill（MIT，仅依赖 Pillow 与 NumPy，纯 CPU 零网络零 API Key）。一张照片即可本地转出铅笔素描、DoG 干净线稿… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/Krittof/awesome-creator-kit/tree/cbcd6c33109562ba3c0037c62a277d1ec2986c49/skills/pencil-lineart) · [文档](https://github.com/Krittof/awesome-creator-kit/blob/cbcd6c33109562ba3c0037c62a277d1ec2986c49/skills/pencil-lineart/SKILL.md)<br>**L3** · MIT |
+| **image2svg-mcp 本地位图转 SVG 矢量 MCP（vtracer 引擎）**<br>MCP | botmonster/image2svg-mcp（Apache-2.0）把成熟的 Rust 开源追踪引擎 vtracer 封装为标准 stdio MCP 服务器，暴露 … | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/botmonster/image2svg-mcp) · [文档](https://pypi.org/project/image2svg-mcp/)<br>**L3** · Apache-2.0 |
+| **line-illustrations 几何约束单色线条插画 Skill**<br>Skill | batuhankarasakal/Skills 仓库中的 skills/line-illustrations（MIT 许可）教模型输出受限 JSON 路径几何（或等距 … | DSH 适配 · Qoder 可配 · WB 可配 | [上游](https://github.com/batuhankarasakal/Skills) · [文档](https://github.com/batuhankarasakal/Skills/tree/d8a6fce388d52d30c88a4e5844d225111c826bb8/skills/line-illustrations)<br>**L3** · MIT |
+| **penpath 笔绘机线描与一笔画 Skill（含 TSP 单线）**<br>Skill | sermelo/penpath 是专为笔绘机（pen plotter）、3D 打印机笔架与写字机设计的照片转线稿 Python CLI（PyPI 包 penpath==… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/sermelo/penpath) · [文档](https://pypi.org/project/penpath/)<br>**L3** · GPL-3.0-or-later |
+| **vpype 矢量路径优化与物理尺寸排版 CLI**<br>CLI 工具 | abey79/vpype（MIT，999 星）是笔绘机与矢量线条艺术领域成熟的命令行后处理器。它不直接『生成』线稿，而是接收上游（image2svg/vtracer、p… | DSH 适配 · Qoder 适配 · WB 适配 | [上游](https://github.com/abey79/vpype) · [文档](https://vpype.readthedocs.io/en/latest/)<br>**L3** · MIT |
+| **coloring-book 分龄涂色页与简笔画提示词 Skill**<br>Skill | riverventures/coloring-book 是一个仅 3 个文件（LICENSE、README.md、SKILL.md）的轻量涂色页生成 Skill（MIT… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/riverventures/coloring-book)<br>**L2** · MIT |
+| **comfyui_controlnet_aux 线稿预处理节点包（搭配 ComfyUI）**<br>插件 | Fannovel16/comfyui_controlnet_aux（Apache-2.0）是 ComfyUI 生态最常用的 ControlNet 辅助预处理器节点包，收… | DSH 适配 · Qoder 适配 · WB 适配 | [上游](https://github.com/Fannovel16/comfyui_controlnet_aux) · [文档](https://docs.comfy.org/agent-tools/mcp)<br>**L1** · Apache-2.0 |
+| **Anime2Sketch 二次元/插画神经线稿提取器**<br>CLI 工具 | Mukosame/Anime2Sketch（WACV 2021 论文配套代码，MIT 许可）是专门针对动漫、漫画与彩色插画训练的线稿提取网络，相比 Sobel/Cann… | DSH 适配 · Qoder 适配 · WB 待测 | [上游](https://github.com/Mukosame/Anime2Sketch)<br>**L1** · MIT |
 
 ### 视频生成
 
@@ -125,6 +157,38 @@
 | **嘉立创 EDA 专业版官方内置 MCP / CLI**<br>MCP | 嘉立创 EDA 专业版桌面客户端（V4.1.70+）官方内置的 CLI 与 MCP 服务器（lceda-pro --mcp stdio），官方建议桌面用户优先使用内置通… | DSH 适配 · Qoder 适配 · WB 适配 | [上游](https://github.com/easyeda/eext-run-api-gateway) · [文档](https://prodocs.lceda.cn/cn/api/guide/cli.html)<br>**L1** · Proprietary（客户端闭源；官方扩展/格式技能… |
 | **kicad-mcp-pro（默认只读 + 权限分级的 KiCad MCP）**<br>MCP | 强调工程安全门禁的 KiCad MCP 服务器（328★，AGPL-3.0）。默认以 readonly 模式暴露 25 个审查工具（ERC/DRC/DFM/BOM 分析… | DSH 适配 · Qoder 适配 · WB 适配 | [上游](https://github.com/oaslananka/kicad-mcp-pro) · [文档](https://github.com/oaslananka/kicad-mcp-pro/blob/main/docs/client-configuration.md)<br>**L0** · AGPL-3.0-only |
 
+### 桌面操控
+
+本类共 6 项精选（完整字段与全部注意点见 [catalog.json](catalog.json)）。
+
+| 项目 | 一句话简介 | 三端支持 | 链接与验证 |
+|---|---|---|---|
+| **MiniSkydive**<br>MCP | 开源实时语音桌面助手，支持键鼠操作并自带 MCP/Skill 插件；Windows 端目前为预览版。 | DSH 待测 · Qoder 待测 · WB 待测 | [上游](https://github.com/MiG-NJU/MiniSkydive) · [文档](https://github.com/MiG-NJU/MiniSkydive/tree/main/plugin/skydive-computer-use)<br>**L1** · Apache-2.0 |
+| **Freefall**<br>MCP | 人气较高的开源语音桌面平替，语音实时操控电脑，支持本地模型与 MCP 接入。 | DSH 待测 · Qoder 待测 · WB 待测 | [上游](https://github.com/walidboulanouar/freefall) · [文档](https://github.com/walidboulanouar/freefall/blob/main/README.md)<br>**L1** · MIT |
+| **Opensky**<br>独立应用 | 独立运行的语音桌面操控软件，覆盖桌面办公操作；非三端插件，适合单独体验。 | DSH — · Qoder — · WB — | [上游](https://github.com/saadkamal/opensky) · [文档](https://github.com/saadkamal/opensky/tree/main/docs)<br>**L1** · MIT |
+| **agent-desktop**<br>MCP | 面向 AI Agent 的命令行桌面操控工具，读取系统无障碍树定位控件并执行点击输入。 | DSH 待测 · Qoder 待测 · WB 待测 | [上游](https://github.com/vercel-labs/agent-desktop) · [文档](https://github.com/vercel-labs/agent-desktop/tree/main/skills/agent-desktop)<br>**L1** · Apache-2.0 |
+| **DeskDive**<br>MCP | Rust 编写的轻量桌面操控工具，体积小巧并带 MCP 接口；需严格人工确认高危操作。 | DSH 待测 · Qoder 待测 · WB 待测 | [上游](https://github.com/lymvista/DeskDive) · [文档](https://github.com/lymvista/DeskDive/blob/main/docs/windows.md)<br>**L1** · Apache-2.0 OR MIT |
+| **browser-use**<br>MCP | 专注浏览器网页操作的 Agent 工具，适合自动填表与网页信息整理；非整桌面控制。 | DSH 待测 · Qoder 待测 · WB 待测 | [上游](https://github.com/browser-use/browser-use) · [文档](https://github.com/browser-use/browser-use/tree/main/skills/browser-use)<br>**L1** · MIT |
+
+### 个人高效
+
+本类共 12 项精选（完整字段与全部注意点见 [catalog.json](catalog.json)）。
+
+| 项目 | 一句话简介 | 三端支持 | 链接与验证 |
+|---|---|---|---|
+| **QMD 本地知识库混合检索（CLI + MCP + Skill）**<br>MCP | Tobi Lütke 开源的本地 Markdown 知识检索工具 @tobilu/qmd（tobi/qmd，32.3k★，MIT），专为个人笔记库、知识库与会议记录检索… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/tobi/qmd) · [文档](https://github.com/tobi/qmd/tree/efce8a2f0e4a4e0a7de00757e1dd4c786691d779/skills/qmd)<br>**L3** · MIT |
+| **mcp-memory-service 本地长期记忆库（MCP）**<br>MCP | doobidoo/mcp-memory-service（Apache-2.0，2.2k★，2026-12-25 仍在更新）提供自托管、本地优先的持久记忆 MCP 服务。… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/doobidoo/mcp-memory-service)<br>**L3** · Apache-2.0 |
+| **MarkItDown MCP（本地多格式文件转 Markdown）**<br>MCP | 微软 markitdown（microsoft/markitdown，MIT，204k★）配套官方 MCP 服务 markitdown-mcp。提供单一工具 conve… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/microsoft/markitdown) · [文档](https://github.com/microsoft/markitdown/blob/3ad018d01cdd2227f8e0942c18b199df547503b5/packages/markitdown-mcp/README.md)<br>**L3** · MIT |
+| **个人磁盘存储分析助手（storage-analyzer 洁癖清理向）**<br>Skill | 卡兹克开源技能集 KKKKhazix/khazix-skills（MIT，24.7k★）中的 storage-analyzer 子技能，专治「C 盘满了 / 硬盘不够 … | DSH 适配 · Qoder 适配 · WB 适配 | [上游](https://github.com/KKKKhazix/khazix-skills/tree/main/storage-analyzer) · [文档](https://github.com/KKKKhazix/khazix-skills/blob/d7d6b2b20e6372e9be012d57897b7113d49b4f96/storage-analyzer/SKILL.md)<br>**L3** · MIT |
+| **Fetch MCP 官方网页正文抓取（mcp-server-fetch）**<br>MCP | Model Context Protocol 官方参考服务器中的网页抓取组件（modelcontextprotocol/servers 仓库 src/fetch 独立 … | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch) · [文档](https://github.com/modelcontextprotocol/servers/blob/27190e142ff46b7795382ebdb54bff916d751726/src/fetch/README.md)<br>**L3** · MIT |
+| **Excel 对照表批量重命名（python-office 精选子技能）**<br>Skill | 按 Excel 对照表（原文件名 → 新文件名）批量重命名本地文件的 Python 单文件模块（Apache-2.0）。适合整理照片、下载资料与归档文档；支持 dry_… | DSH 适配 · Qoder 适配 · WB 适配 | [上游](https://github.com/CoderWanFeng/python-office/tree/main/skills/file/batch_rename_by_excel) · [文档](https://github.com/CoderWanFeng/python-office/blob/8284598c4c503f9abb2d1a19e354dc76872c8653/skills/file/batch_rename_by_excel/SKILL.md)<br>**L3** · Apache-2.0 |
+| **Obsidian 官方笔记技能组（obsidian-markdown / Bases / JSON Canvas）**<br>Skill | Obsidian 官方维护的开源技能集（obsidianmd/obsidian-skills，原 kepano/obsidian-skills 重定向至此，59.9k★… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/obsidianmd/obsidian-skills) · [文档](https://github.com/obsidianmd/obsidian-skills/tree/43d0e1faa2c671b07264cfd5e2406d6f5745eba5/plugins/obsidian/skills)<br>**L2** · MIT |
+| **Fabric 个人提示词模式库与提炼工作流 CLI**<br>CLI 工具 | danielmiessler/Fabric（MIT，45k★，2026-12-25 活跃更新）是一个个人日常 AI 增强 CLI，核心资产是仓库内 data/patte… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/danielmiessler/Fabric) · [文档](https://github.com/danielmiessler/Fabric/tree/e94b4448b8d4bdb5491373b856ed4df34b5974eb/data/patterns)<br>**L2** · MIT |
+| **Todoist 官方任务与待办 MCP**<br>MCP | Todoist 官方开源 MCP 服务器（todoist/todoist-mcp，MIT，原 doist 组织包已迁移为 @todoist/mcp@26.4.0）。提供… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/todoist/todoist-mcp) · [文档](https://github.com/todoist/todoist-mcp/blob/66f63139e2efaf5a36d42d0b281fe06a4e518fc9/docs/mcp-server.md)<br>**L2** · MIT |
+| **公众号剪藏与观点提炼技能（wechat-article-ingest）**<br>Skill | 来自开源中文技能合集 chubbyguan/chubbyskills（MIT，1.39k★）的自包含子技能 wechat-article-ingest。它将微信公众号公… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/chubbyguan/chubbyskills/tree/main/wechat-article-ingest) · [文档](https://github.com/chubbyguan/chubbyskills/blob/d066d7694d23045a39f8c3efc1b51ebb9ca7f867/wechat-article-ingest/SKILL.md)<br>**L2** · MIT |
+| **Google Calendar 日历日程 MCP（@cocal/google-calendar-mcp）**<br>MCP | nspady/google-calendar-mcp（MIT，1.2k★，npm 包 @cocal/google-calendar-mcp@2.8.1）是专注 Goog… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/nspady/google-calendar-mcp)<br>**L2** · MIT |
+| **个人决策复盘与追问技能组（grilling 等）**<br>Skill | 来自 mattpocock/skills（MIT，357k★ 热门技能仓库）productivity 目录的三个纯文本个人效率子技能。核心技能 grilling 把你的… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/mattpocock/skills) · [文档](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity)<br>**L2** · MIT |
+
 ### 通用效率
 
 本类共 9 项精选（完整字段与全部注意点见 [catalog.json](catalog.json)）。
@@ -159,7 +223,23 @@
 
 ## 外部高质量清单导航
 
-持续补充中。
+社区已有不少优秀的垂直清单，适合作为扩展阅读（收录不代表逐条审计其中所有第三方包；安装前请自行审阅源码与许可证）。
+
+| 清单 | 方向标签 | 一句话说明 | 许可说明 |
+|---|---|---|---|
+| [anthropics/skills](https://github.com/anthropics/skills) | Agent Skills、SKILL.md 规范、Anthropic 官方、技能模板 | Anthropic 官方 Agent Skills 仓库，含 SKILL.md 规范说明、模板与官方技能示例，是编写跨端技能的参考基准。 | 各子目录独立 LICENSE.txt（根目录无统一 LICENSE） |
+| [VoltAgent/claude-code-skills](https://github.com/VoltAgent/claude-code-skills) | Agent Skills、人工精选链接目录、多客户端兼容 | 原 awesome-agent-skills（已重定向至本仓库），人工精选官方团队与社区 Agent Skills 链接目录，兼容 Claude Code、Codex、Cursor 等。 | MIT |
+| [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | Agent Skills、技能合集、CLI/MCP 检索、需自行审阅 | 大规模可安装技能合集（3900+ SKILL.md），提供 CLI、MCP 与插件包及按版本安装/预览机制；条目庞大需自行甄别质量。 | MIT |
+| [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | MCP、官方参考实现、协议生态 | MCP 官方参考服务器实现与第三方/官方集成索引（仓库正由 MIT 向 Apache-2.0 迁移，文档 CC-BY-4.0），适合查协议标准实现。 | MIT / Apache-2.0 过渡中；文档 CC-BY-4.0 |
+| [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) | MCP、MCP Servers 导航、分类检索 | 社区最大型 MCP Server 分类导航之一（与 Glama 生态联动），按领域归类并标注语言、本地/云端与系统图标，适合选型检索。 | MIT |
+| [awesome-dsh-plugin/awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) | DSH、DeepSeek Harness、插件列表、插件市场索引 | DeepSeek Harness 社区插件大列表（要求声明 dsh.bundle、可 dsh plugin add），提供 npm 索引源供 DSH 内置发现页使用；自动收录为主、非逐个安全审查。 | CC0-1.0 |
+| [Dominic789654/awesome-deepseek-harness](https://github.com/Dominic789654/awesome-deepseek-harness) | DSH、DeepSeek Harness、MCP、Agent Skills、双语目录 | DSH 生态双语精选导航，覆盖插件、Skills、MCP Servers、patch/profile 层、编排器与桌面/TUI 界面，条目规模约万级。 | CC0-1.0 |
+| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Claude Code、官方插件市场、Plugin Marketplace | Anthropic 官方管理的 Claude Code 插件市场仓库（.claude-plugin/marketplace.json），第三方插件钉死 commit SHA，结构可直接作为插件市场索引范本。 | Apache-2.0 |
+| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | Claude Code、Hooks、Plugins、Skills、仅外链导航 | 高人气人工精选 Claude Code 生态资源导航（Skills、Agents、Hooks、插件、状态栏与工具链）；许可是 CC BY-NC-ND 4.0，严禁直接搬运改写内容，只放外链（许可 CC BY-NC-ND 4.0：NC 禁止商用、ND 禁止演绎改写，仅作外链导航。） | CC-BY-NC-ND-4.0 |
+| [reacher-z/Awesome-CUA](https://github.com/reacher-z/Awesome-CUA) | Computer Use、GUI Agent、CUA 模型与工具、数据集与基准 | 持续更新的 Computer-Use 开放目录，覆盖 CUA 智能体、GUI 模型、数据集、基准与工具，并附可复用 JSONL/SQLite 结构化数据（LICENSE 文件已核实为 MIT）。 | MIT |
+| [ZJU-REAL/Awesome-GUI-Agents](https://github.com/ZJU-REAL/Awesome-GUI-Agents) | GUI Agent、Computer Use、开发框架、论文与基准 | 面向 GUI Agent 开发的研究与框架资源清单，整理代表性 Agent 系统、训练/部署框架（如 ClawGUI）、数据集与评测基准；根目录无 LICENSE，仅作导航链接。 | 根目录无统一 LICENSE（仅作外链导航，使用前请查看具体子目录协议） |
+| [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) | 自托管、开源服务、运维部署、隐私本地化 | 全球最知名的开源自托管网络服务与 Web 应用清单（含中文镜像链接与机器可读数据源），适合本地私有化部署与效率工具扩展选题。 | CC-BY-SA-3.0 |
+| [awesome-foss/awesome-sysadmin](https://github.com/awesome-foss/awesome-sysadmin) | 运维、Sysadmin、自动化、开源工具 | 活跃维护的开源系统运维工具清单（接替长期未更新的 kahun/awesome-sysadmin），覆盖监控、备份、自动化、网络与基础设施管理。 | CC-BY-SA-4.0 |
 
 ## 延伸工具箱：AI 自动化运维与托管
 
