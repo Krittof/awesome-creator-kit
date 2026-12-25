@@ -206,21 +206,21 @@
 | **blender-skills（纯 SKILL.md 驱动 Blender · MIT）**<br>Skill | MIT 开源的 Blender 5.x Agent Skills 合集（7.5k★），通过本地脚本直接调用本机 Blender 执行建模、材质、灯光与渲染，无需安装常驻… | DSH 可配 · Qoder 可配 · WB 可配 | [上游](https://github.com/EL4CTEO/blender-skills)<br>**L0** · MIT |
 | **text-to-cad（参数化 3D 机械结构 CAD · STEP / STL）**<br>Skill | 热门 MIT 开源参数化 CAD 技能（29.3k★），基于 Python build123d 建模并导出工业标准 STEP、STL、3MF、GLB 与 DXF，适合为… | DSH 适配 · Qoder 适配 · WB 适配 | [上游](https://github.com/earthtojake/text-to-cad)<br>**L0** · MIT |
 
-## 已验证 Fork 快照说明
+## 整合源码包与上游锚点
 
-下列 `Krittof` Fork 在核验时与上游 commit SHA 完全一致，作为固定版本快照。日常使用看本页即可，只有需要按固定 commit 拉取代码时才进入对应快照链接。
+原先分散的 9 个已验证项目已按分类收纳进本仓库 `packages/<分类ID>/<项目>/` 目录（纯源码快照，保留各自 LICENSE）。日常只维护这一个仓库；完整分类标记与来源 SHA 见 [packages/README.md](packages/README.md)、[FORKS.md](FORKS.md) 和 [SOURCES.json](SOURCES.json)。
 
-| 条目 | 上游 | 已验证 Fork | 锁定 Commit | 验证级别 |
+| 条目 | 上游仓库 | 本库源码目录 | 原始锁定 Commit | 验证级别 |
 |---|---|---|---|---|
-| `dsh-image-gen` | [shanliuling/dsh-image-gen](https://github.com/shanliuling/dsh-image-gen) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/dsh-image-gen) | `3d734c39a3e8` | L2 |
-| `mcp-image` | [shinpr/mcp-image](https://github.com/shinpr/mcp-image) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/mcp-image) | `d42edd0ff861` | L2 |
-| `nanobanana-mcp-server` | [zhongweili/nanobanana-mcp-server](https://github.com/zhongweili/nanobanana-mcp-server) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/nanobanana-mcp-server) | `d75e3046dde5` | L2 |
-| `seedream-mcp` | [tengmmvp/Seedream_MCP](https://github.com/tengmmvp/Seedream_MCP) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/seedream-mcp) | `fb03e18849be` | L2 |
-| `tscircuit-skill` | [tscircuit/skill](https://github.com/tscircuit/skill) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/tscircuit) | `a3e7a6aa89c3` | L3 |
-| `kicad-mcp-server` | [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server) | `069e08bf48f4` | L2 |
-| `kicad-happy` | [aklofas/kicad-happy](https://github.com/aklofas/kicad-happy) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-happy) | `84dd153ff6bb` | L2 |
-| `easyeda-agent` | [zhoushoujianwork/easyeda-agent](https://github.com/zhoushoujianwork/easyeda-agent) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/easyeda-agent) | `add9e801a335` | L2 |
-| `diagram-design` | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | [源码目录](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/general/diagram-design) | `aadb0331b392` | L3 |
+| `dsh-image-gen` | [shanliuling/dsh-image-gen](https://github.com/shanliuling/dsh-image-gen) | [点入浏览源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/dsh-image-gen) | [3d734c39a3e8](https://github.com/shanliuling/dsh-image-gen/tree/3d734c39a3e88a3715551d6278a3b5c562ba7a09) | L2 |
+| `mcp-image` | [shinpr/mcp-image](https://github.com/shinpr/mcp-image) | [点入浏览源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/mcp-image) | [d42edd0ff861](https://github.com/shinpr/mcp-image/tree/d42edd0ff86192fd5d0706f6472439d081b1d7cb) | L2 |
+| `nanobanana-mcp-server` | [zhongweili/nanobanana-mcp-server](https://github.com/zhongweili/nanobanana-mcp-server) | [点入浏览源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/nanobanana-mcp-server) | [d75e3046dde5](https://github.com/zhongweili/nanobanana-mcp-server/tree/d75e3046dde58362fc33328036de806246f0aaed) | L2 |
+| `seedream-mcp` | [tengmmvp/Seedream_MCP](https://github.com/tengmmvp/Seedream_MCP) | [点入浏览源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/image/seedream-mcp) | [fb03e18849be](https://github.com/tengmmvp/Seedream_MCP/tree/fb03e18849beacde0a558ec3d0c0b9bc141e2aa1) | L2 |
+| `tscircuit-skill` | [tscircuit/skill](https://github.com/tscircuit/skill) | [点入浏览源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/tscircuit) | [a3e7a6aa89c3](https://github.com/tscircuit/skill/tree/a3e7a6aa89c3521c1ac1fd0f32230f03e4bba95b) | L3 |
+| `kicad-mcp-server` | [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) | [点入浏览源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-mcp-server) | [069e08bf48f4](https://github.com/mixelpixx/KiCAD-MCP-Server/tree/069e08bf48f44dc8ff648841eb76273d059b7e5d) | L2 |
+| `kicad-happy` | [aklofas/kicad-happy](https://github.com/aklofas/kicad-happy) | [点入浏览源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/kicad-happy) | [84dd153ff6bb](https://github.com/aklofas/kicad-happy/tree/84dd153ff6bb4f9489d8d2d1876bdc94b338bda1) | L2 |
+| `easyeda-agent` | [zhoushoujianwork/easyeda-agent](https://github.com/zhoushoujianwork/easyeda-agent) | [点入浏览源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/circuit/easyeda-agent) | [add9e801a335](https://github.com/zhoushoujianwork/easyeda-agent/tree/add9e801a3351d8d56f85c3bb6a3749bca8f22c3) | L2 |
+| `diagram-design` | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | [点入浏览源码](https://github.com/Krittof/awesome-creator-kit/tree/main/packages/general/diagram-design) | [aadb0331b392](https://github.com/cathrynlavery/diagram-design/tree/aadb0331b392a43329d6bae45f5976e22a519a24) | L3 |
 
 ## 外部高质量清单导航
 
